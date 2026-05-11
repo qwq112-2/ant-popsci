@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import { DemoButton } from '@/components/demo-button';
+import testImage from '@/assets/test-image.jpg';
+import '@/styles/global.css';
+---
+
+<html lang="zh-CN" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Design test · ant-popsci</title>
+  </head>
+  <body class="bg-background text-foreground p-8 min-h-screen">
+    <h1 class="text-3xl font-bold mb-4">Story 1.2 联调测试页</h1>
+    <p class="text-muted-foreground mb-8">
+      本页将在 Story 1.7 完成后删除。当前用于验证 Tailwind v4 + shadcn Button + astro:assets 三件套打通。
+    </p>
+
+    <section class="mb-8">
+      <h2 class="text-xl font-semibold mb-2">shadcn Button (React island, client:load)</h2>
+      <DemoButton client:load />
+      <p class="text-sm text-muted-foreground mt-2">
+        点击应弹 alert——React onClick 执行 = island 真的 hydrate 了。
+      </p>
+    </section>
+
+    <section class="mb-8">
+      <h2 class="text-xl font-semibold mb-2">astro:assets 自动 WebP/AVIF + srcset</h2>
+      <Image
+        src={testImage}
+        alt="Picsum 测试图（800×600）"
+        widths={[400, 800, 1200]}
+        sizes="(max-width: 768px) 400px, 1200px"
+      />
+      <p class="text-sm text-muted-foreground mt-2">
+        DevTools Network 面板应看到 .webp 加载（而非原 .jpg）。
+      </p>
+    </section>
+  </body>
+</html>

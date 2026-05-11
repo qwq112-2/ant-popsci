@@ -1,0 +1,141 @@
+# generated: 2026-05-11
+# last_updated: 2026-05-11 (Story 1.2 → review)
+# project: ant-popsci
+# project_key: NOKEY
+# tracking_system: file-system
+# story_location: docs/implementation-artifacts
+
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+#
+# Epic Status Transitions:
+#   - backlog → in-progress: Automatically when first story is created (via create-story)
+#   - in-progress → done: Manually when all stories reach 'done' status
+#
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created in stories folder
+#   - in-progress: Developer actively working on implementation
+#   - review: Ready for code review (via Dev's code-review workflow)
+#   - done: Story completed
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+#
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when first story is created
+# - Stories can be worked in parallel if team capacity allows
+# - Developer typically creates next story after previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+#
+# 推荐执行顺序（来自 epics.md §"Epic 间依赖与执行顺序"）：
+#   Epic 1 → Epic 2 → Epic 3 / 4 / 5 / 6（可并行）→ Epic 7
+
+generated: 2026-05-11
+last_updated: 2026-05-11 # Story 1.2 → review
+project: ant-popsci
+project_key: NOKEY
+tracking_system: file-system
+story_location: docs/implementation-artifacts
+
+development_status:
+  # ─────────────────────────────────────────────────────────────────
+  # Epic 1: 项目基础与设计系统底座（Foundation & Design System）
+  # 8 stories · FRs: FR29/30/31/32/33 · UX-DRs: UX-DR14/15
+  # ─────────────────────────────────────────────────────────────────
+  epic-1: in-progress
+  1-1-monorepo-与-astro-项目骨架初始化: review
+  1-2-tailwind-shadcn-sitemap-集成: review
+  1-3-设计系统-token-实施: backlog
+  1-4-themetoggle-与暗色模式: backlog
+  1-5-layout-header-footer-壳: backlog
+  1-6-seo-框架: backlog
+  1-7-a11y-基础壳达标-pii-第三方-sdk-默认守护: backlog
+  1-8-github-actions-ci-lighthouse-ci-sentry-vercel-部署: backlog
+  epic-1-retrospective: optional
+
+  # ─────────────────────────────────────────────────────────────────
+  # Epic 2: 物种内容呈现（Species Content Experience）
+  # 8 stories · FRs: FR1-7/28/30/32/33/34/35 · UX-DRs: UX-DR1/2/3/4/5/7
+  # ─────────────────────────────────────────────────────────────────
+  epic-2: backlog
+  2-1-物种内容-schema-与-astro-content-collections: backlog
+  2-2-物种页动态路由-左-sticky-锚点导航-右主内容布局: backlog
+  2-3-specieshero-组件-三视图-比例尺-视觉对比图: backlog
+  2-4-结构化饲养参数表-difficultyrating: backlog
+  2-5-duallayercontent-双层文案-tab: backlog
+  2-6-入侵种警示完整闭环: backlog
+  2-7-externalresourcesaggregator-外链聚合: backlog
+  2-8-物种页-seo-json-ld-内容追溯展示-a11y-达标: backlog
+  epic-2-retrospective: optional
+
+  # ─────────────────────────────────────────────────────────────────
+  # Epic 3: 导航发现与首页（Discovery & Home）
+  # 6 stories · FRs: FR1/17/18/19/20 · UX-DRs: UX-DR6/13
+  # ─────────────────────────────────────────────────────────────────
+  epic-3: backlog
+  3-1-speciescard-组件: backlog
+  3-2-首页-60-40-不对称双轨入口: backlog
+  3-3-站内搜索-中文-学名双关键词命中: backlog
+  3-4-chinaprovincemap-中国省级分布地图: backlog
+  3-5-站内交叉链接策略-物种页相关链接区: backlog
+  3-6-物种图鉴主页-species-多维筛选面板: backlog
+  epic-3-retrospective: optional
+
+  # ─────────────────────────────────────────────────────────────────
+  # Epic 4: 饲养工具集（Keeper Tools）
+  # 5 stories · FRs: FR8/9/10/11/12/37 · UX-DRs: UX-DR8/9
+  # ─────────────────────────────────────────────────────────────────
+  epic-4: backlog
+  4-1-婚飞日历静态数据-schema-校验: backlog
+  4-2-matingflightcalendar-婚飞日历组件: backlog
+  4-3-equipmentchecklist-多步表单: backlog
+  4-4-装备清单截图友好输出页: backlog
+  4-5-物种页-工具页双向跳转闭环: backlog
+  epic-4-retrospective: optional
+
+  # ─────────────────────────────────────────────────────────────────
+  # Epic 5: 科普轨内容与互动（Educator Track）
+  # 5 stories · FRs: FR13/14/15/16/30/32/33/34/36 · UX-DRs: UX-DR10
+  # ─────────────────────────────────────────────────────────────────
+  epic-5: backlog
+  5-1-长文-schema-与-astro-content-collections: backlog
+  5-2-长文动态路由-列表页-seo-json-ld-a11y-全套: backlog
+  5-3-quiz-题库数据-quiz-组件: backlog
+  5-4-徽章系统-答对-n-题颁发可截图徽章: backlog
+  5-5-物种-长文双向跳转闭环: backlog
+  epic-5-retrospective: optional
+
+  # ─────────────────────────────────────────────────────────────────
+  # Epic 6: AI 推理 Mock 服务（AI Inference Mock）
+  # 7 stories · FRs: FR21-27/39/40/41 · UX-DRs: UX-DR11/12
+  # ─────────────────────────────────────────────────────────────────
+  epic-6: backlog
+  6-1-fastapi-骨架-配置-结构化日志-sentry-fixture-加载: backlog
+  6-2-ai-v1-identify-端点: backlog
+  6-3-ai-v1-count-端点: backlog
+  6-4-限流-referrer-cors-永不-5xx: backlog
+  6-5-openapi-3-0-spec-git-tracked-docs-人类可读文档: backlog
+  6-6-railway-部署-环境变量-sentry-后端接入: backlog
+  6-7-前端-ai-整套-aiuploader-aidemobanner-两个-ai-页面-免责文案: backlog
+  epic-6-retrospective: optional
+
+  # ─────────────────────────────────────────────────────────────────
+  # Epic 7: 内容运维与质量门禁（Content Ops & Quality Gates）
+  # 7 stories · FRs: FR28/29/33/34/38 · NFR 集中验收（Perf/Sec/a11y/Maint/Reliability/Content Quality）
+  # ─────────────────────────────────────────────────────────────────
+  epic-7: backlog
+  7-1-入侵种清单维护流程-季度审核-1-周同步: backlog
+  7-2-全站-performance-门禁达标: backlog
+  7-3-全站-accessibility-门禁达标-全图-alt-不依赖颜色: backlog
+  7-4-全站-security-门禁-pii-第三方-sdk-上线前回扫: backlog
+  7-5-全站-content-quality-验收-fr28-内容追溯回扫: backlog
+  7-6-单测覆盖率-70-全栈-reliability-maintainability-收尾: backlog
+  7-7-上线-smoke-test-production-checklist-公开发布: backlog
+  epic-7-retrospective: optional
