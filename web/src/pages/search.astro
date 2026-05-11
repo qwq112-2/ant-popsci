@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/base-layout.astro';
+import SpeciesCard from '@/components/species-card.astro';
+import { SearchResultsFilter } from '@/components/search-results-filter';
+
+const allSpecies = await getCollection('species');
+
+// Search index 仅含搜索字段（精简，避免 React island 序列化大对象）
+const searchIndex = allSpecies.map((s) => ({
+  id: s.id,
+  zh_name: s.data.zh_name,
+  latin_name: s.data.latin_name,
+}));
+---
+
+<BaseLayout
+  title="搜索物种 · 蚂蚁科普"
+  description="搜索蚂蚁物种 — 支持中文名 / 拉丁学名"
+>
+  <h1 class="text-h1 font-bold mb-2">搜索物种</h1>
+  <p class="text-muted-foreground mb-6">支持中文名 / 拉丁学名（fuzzy match）</p>
+
+  <SearchResultsFilter client:load searchIndex={searchIndex} />
+
+  <div id="search-results" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {allSpecies.map((species) => (
+      <div data-search-id={species.id}>
+        <SpeciesCard species={species} />
+      </div>
+    ))}
+  </div>
+</BaseLayout>

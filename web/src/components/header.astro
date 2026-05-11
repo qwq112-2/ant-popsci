@@ -1,5 +1,7 @@
 ---
+import { getCollection } from 'astro:content';
 import { ThemeToggle } from '@/components/theme-toggle';
+import { SearchBox } from '@/components/search-box';
 
 const navLinks = [
   { href: '/species', label: '物种' },
@@ -7,6 +9,15 @@ const navLinks = [
   { href: '/articles', label: '长文' },
   { href: '/ai/identify', label: 'AI 演示' },
 ];
+
+// Story 3.3: 构建期生成 search index（v1 仅 3 物种，未来 100+ 时考虑独立 endpoint）
+const allSpecies = await getCollection('species');
+const searchIndex = allSpecies.map((s) => ({
+  id: s.id,
+  zh_name: s.data.zh_name,
+  latin_name: s.data.latin_name,
+  is_invasive: s.data.is_invasive,
+}));
 ---
 
 <header
@@ -36,6 +47,9 @@ const navLinks = [
       </ul>
     </nav>
 
-    <ThemeToggle client:load />
+    <div class="flex items-center gap-3">
+      <SearchBox client:load searchIndex={searchIndex} />
+      <ThemeToggle client:load />
+    </div>
   </div>
 </header>
