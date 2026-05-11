@@ -8,8 +8,8 @@ import sentry from '@sentry/astro';
 
 // https://astro.build/config
 export default defineConfig({
-  // Story 1.2 临时占位（@astrojs/sitemap 强制要求）；Story 1.8 Vercel 部署后替换为真 URL。
-  site: 'https://example.com',
+  // Vercel 生产部署 URL（影响 sitemap + og:image canonical 绝对 URL）
+  site: 'https://ant-popsci.vercel.app',
 
   vite: {
     plugins: [tailwindcss()]

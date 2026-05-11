@@ -34,3 +34,4 @@ npm-debug.log*
 # BMad output (generated artifacts; PRD/architecture 写出来后再决定是否入库)
 {output_folder}/
 _bmad-output/
+.vercel
