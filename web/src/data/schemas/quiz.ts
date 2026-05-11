@@ -1,4 +1,4 @@
-import { z } from 'astro:content';
+import { z } from 'astro/zod';
 
 // Story 5.3: Quiz 题库 schema
 // 7 topic_tag 与 article schema 对齐

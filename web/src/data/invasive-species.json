@@ -1,0 +1,26 @@
+[
+  {
+    "latin_name": "Solenopsis invicta",
+    "chinese_name": "红火蚁",
+    "legal_basis": "《国家重点管理外来入侵物种名录（2023）》第一类入侵生物；农业农村部公告第 642 号；CDC/全国公共卫生重点防控对象",
+    "source_url": "https://www.moa.gov.cn/govpublic/KJJYS/202301/t20230103_6418686.htm",
+    "added_date": "2026-04-15",
+    "last_reviewed_date": "2026-05-11"
+  },
+  {
+    "latin_name": "Linepithema humile",
+    "chinese_name": "阿根廷蚁",
+    "legal_basis": "IUCN 全球 100 大恶性入侵物种；中国进境植物检疫性有害生物名录",
+    "source_url": "https://www.iucngisd.org/gisd/100_worst.php",
+    "added_date": "2026-04-15",
+    "last_reviewed_date": "2026-05-11"
+  },
+  {
+    "latin_name": "Wasmannia auropunctata",
+    "chinese_name": "小火蚁",
+    "legal_basis": "IUCN 全球 100 大恶性入侵物种；多国农业入侵警示名录",
+    "source_url": "https://www.iucngisd.org/gisd/species.php?sc=58",
+    "added_date": "2026-04-15",
+    "last_reviewed_date": "2026-05-11"
+  }
+]

@@ -7,10 +7,13 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "node --import tsx/esm scripts/check-invasive-cross-ref.ts && node --import tsx/esm scripts/check-image-size.ts",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
     "lint": "eslint . --max-warnings 0",
+    "check:invasive": "node --import tsx/esm scripts/check-invasive-cross-ref.ts",
+    "check:image-size": "node --import tsx/esm scripts/check-image-size.ts",
     "test": "vitest run"
   },
   "dependencies": {
@@ -40,6 +43,8 @@
     "sharp": "^0.34.5",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.59.2",
-    "vitest": "^4.1.5"
+    "vitest": "^4.1.5",
+    "tsx": "^4.20.4",
+    "yaml": "^2.7.0"
   }
 }

@@ -38,7 +38,7 @@
 #   Epic 1 → Epic 2 → Epic 3 / 4 / 5 / 6（可并行）→ Epic 7
 
 generated: 2026-05-11
-last_updated: 2026-05-11 # Epic 6 全 7 stories review 🎉（6.6 Railway 部署待站主）
+last_updated: 2026-05-12 # Epic 7 全 7 stories review 🎉 全 46 stories 全部 review，待站主部署 + 验收签字
 project: ant-popsci
 project_key: NOKEY
 tracking_system: file-system
@@ -130,12 +130,12 @@ development_status:
   # Epic 7: 内容运维与质量门禁（Content Ops & Quality Gates）
   # 7 stories · FRs: FR28/29/33/34/38 · NFR 集中验收（Perf/Sec/a11y/Maint/Reliability/Content Quality）
   # ─────────────────────────────────────────────────────────────────
-  epic-7: backlog
-  7-1-入侵种清单维护流程-季度审核-1-周同步: backlog
-  7-2-全站-performance-门禁达标: backlog
-  7-3-全站-accessibility-门禁达标-全图-alt-不依赖颜色: backlog
-  7-4-全站-security-门禁-pii-第三方-sdk-上线前回扫: backlog
-  7-5-全站-content-quality-验收-fr28-内容追溯回扫: backlog
-  7-6-单测覆盖率-70-全栈-reliability-maintainability-收尾: backlog
-  7-7-上线-smoke-test-production-checklist-公开发布: backlog
+  epic-7: in-progress
+  7-1-入侵种清单维护流程-季度审核-1-周同步: review
+  7-2-全站-performance-门禁达标: review
+  7-3-全站-accessibility-门禁达标-全图-alt-不依赖颜色: review
+  7-4-全站-security-门禁-pii-第三方-sdk-上线前回扫: review
+  7-5-全站-content-quality-验收-fr28-内容追溯回扫: review
+  7-6-单测覆盖率-70-全栈-reliability-maintainability-收尾: review
+  7-7-上线-smoke-test-production-checklist-公开发布: review
   epic-7-retrospective: optional
