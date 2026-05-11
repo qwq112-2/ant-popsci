@@ -1,0 +1,170 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '@/layouts/base-layout.astro';
+
+export async function getStaticPaths() {
+  const allSpecies = await getCollection('species');
+  return allSpecies.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'species'>;
+}
+
+const { entry } = Astro.props;
+const { zh_name, latin_name, taxonomy, morphology, is_invasive } = entry.data;
+
+// 8 section 定义（顺序固定 + 入侵种过滤标记）
+const sections = [
+  { id: 'basic-info',         label: '基本信息',  invasiveHidden: false },
+  { id: 'morphology',         label: '形态识别',  invasiveHidden: false },
+  { id: 'distribution',       label: '分布与栖息', invasiveHidden: false },
+  { id: 'behavior',           label: '行为',      invasiveHidden: false },
+  { id: 'keeping-params',     label: '饲养参数',  invasiveHidden: true  },  // FR7
+  { id: 'traps',              label: '新手陷阱',  invasiveHidden: true  },  // FR7
+  { id: 'external-resources', label: '外部资料',  invasiveHidden: false },
+  { id: 'related-species',    label: '相关物种',  invasiveHidden: false },
+];
+
+const visibleSections = sections.filter((s) => !is_invasive || !s.invasiveHidden);
+
+// Render markdown body (本 Story 不消费，预留给 Story 2.5 决议)
+await render(entry);
+---
+
+<BaseLayout
+  title={`${zh_name} · ${latin_name}`}
+  description={morphology[0]}
+>
+  <div class="lg:grid lg:grid-cols-[240px_1fr] lg:gap-12">
+    <!-- 左 sticky 锚点导航（< lg 隐藏，桌面优先 v1） -->
+    <nav
+      aria-label="物种页 section 导航"
+      class="hidden lg:block lg:sticky lg:top-16 lg:self-start lg:max-h-[calc(100vh-4rem)] lg:overflow-y-auto py-8"
+    >
+      <ul class="space-y-2">
+        {visibleSections.map((s) => (
+          <li>
+            <a
+              href={`#${s.id}`}
+              data-anchor={s.id}
+              class="block py-2 text-small text-muted-foreground hover:text-foreground transition-colors data-[active=true]:text-vermillion-700 data-[active=true]:font-semibold data-[active=true]:border-l-2 data-[active=true]:border-vermillion-600 data-[active=true]:pl-3 data-[active=true]:-ml-3"
+            >
+              {s.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <!-- 右主内容区（移动端占满 / 桌面 max-w-[1040px]） -->
+    <main class="w-full lg:max-w-[1040px] py-8">
+      <!-- §基本信息（本 Story 实施） -->
+      <section id="basic-info" class="scroll-mt-16 mb-24">
+        <h1 class="text-display font-bold mb-2">{zh_name}</h1>
+        <h2 class="text-h1 font-latin italic text-muted-foreground mb-8">{latin_name}</h2>
+
+        <h3 class="text-h3 font-semibold mb-3">分类</h3>
+        <dl class="grid grid-cols-[80px_1fr] gap-x-4 gap-y-2 text-body mb-8">
+          <dt class="text-muted-foreground">界</dt><dd>{taxonomy.kingdom}</dd>
+          <dt class="text-muted-foreground">门</dt><dd>{taxonomy.phylum}</dd>
+          <dt class="text-muted-foreground">纲</dt><dd>{taxonomy.class}</dd>
+          <dt class="text-muted-foreground">目</dt><dd>{taxonomy.order}</dd>
+          <dt class="text-muted-foreground">科</dt><dd>{taxonomy.family}</dd>
+          {taxonomy.subfamily && (
+            <>
+              <dt class="text-muted-foreground">亚科</dt>
+              <dd>{taxonomy.subfamily}</dd>
+            </>
+          )}
+          <dt class="text-muted-foreground">属</dt>
+          <dd><i class="font-latin">{taxonomy.genus}</i></dd>
+          <dt class="text-muted-foreground">种小名</dt>
+          <dd><i class="font-latin">{taxonomy.species}</i></dd>
+        </dl>
+
+        <h3 class="text-h3 font-semibold mb-3">形态识别要点</h3>
+        <ul class="list-disc pl-6 space-y-2 text-body">
+          {morphology.map((point) => <li>{point}</li>)}
+        </ul>
+      </section>
+
+      <!-- §形态识别 占位（Story 2.3 SpeciesHero） -->
+      <section id="morphology" class="scroll-mt-16 mb-24">
+        <h2 class="text-h2 font-semibold mb-4">形态识别（详细）</h2>
+        <p class="text-muted-foreground">Story 2.3 SpeciesHero 三视图 + 比例尺 + 视觉对比图将在此 section 渲染。</p>
+      </section>
+
+      <!-- §分布与栖息 占位（Story 3.4） -->
+      <section id="distribution" class="scroll-mt-16 mb-24">
+        <h2 class="text-h2 font-semibold mb-4">分布与栖息</h2>
+        <p class="text-muted-foreground">Story 3.4 ChinaProvinceMap 整合 + 自然分布数据将在此 section 渲染。</p>
+      </section>
+
+      <!-- §行为 占位（Story 2.5 DualLayer） -->
+      <section id="behavior" class="scroll-mt-16 mb-24">
+        <h2 class="text-h2 font-semibold mb-4">行为</h2>
+        <p class="text-muted-foreground">Story 2.5 DualLayerContent 双层文案 Tab 将在此 section 渲染。</p>
+      </section>
+
+      {!is_invasive && (
+        <section id="keeping-params" class="scroll-mt-16 mb-24">
+          <h2 class="text-h2 font-semibold mb-4">饲养参数</h2>
+          <p class="text-muted-foreground">Story 2.4 结构化饲养参数表 + DifficultyRating 将在此 section 渲染。</p>
+        </section>
+      )}
+
+      {!is_invasive && (
+        <section id="traps" class="scroll-mt-16 mb-24">
+          <h2 class="text-h2 font-semibold mb-4">新手陷阱</h2>
+          <p class="text-muted-foreground">Story 2.4 keeping_params.traps 列表将在此 section 渲染。</p>
+        </section>
+      )}
+
+      <!-- §外部资料 占位（Story 2.7） -->
+      <section id="external-resources" class="scroll-mt-16 mb-24">
+        <h2 class="text-h2 font-semibold mb-4">外部资料</h2>
+        <p class="text-muted-foreground">Story 2.7 ExternalResourcesAggregator 将在此 section 渲染。</p>
+      </section>
+
+      <!-- §相关物种 占位（Story 5.5） -->
+      <section id="related-species" class="scroll-mt-16 mb-24">
+        <h2 class="text-h2 font-semibold mb-4">相关物种</h2>
+        <p class="text-muted-foreground">Story 5.5 物种 ↔ 长文双向跳转 + 相关物种链接将在此 section 渲染。</p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Story 2.2: IntersectionObserver 滚动同步高亮当前 section
+    const anchors = document.querySelectorAll<HTMLAnchorElement>('a[data-anchor]');
+    const sections = Array.from(anchors)
+      .map((a) => document.getElementById(a.dataset.anchor!))
+      .filter((el): el is HTMLElement => el !== null);
+
+    const setActive = (id: string) => {
+      anchors.forEach((a) => {
+        a.dataset.active = a.dataset.anchor === id ? 'true' : 'false';
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting);
+        if (visible.length > 0) {
+          // 取最先进入视口顶部 20% 范围的 section
+          setActive(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: '-20% 0px -70% 0px',  // 视口顶部 20%~下 30% 之间触发
+        threshold: 0,
+      }
+    );
+
+    sections.forEach((s) => observer.observe(s));
+  </script>
+</BaseLayout>

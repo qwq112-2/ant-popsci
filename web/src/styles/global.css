@@ -290,7 +290,15 @@
   code, kbd, pre, .font-mono {
     font-family: var(--font-mono);
   }
+  /* Story 2.2: 全局平滑滚动（物种页 anchor 跳转 / 长文 ToC 都受益） */
+  html {
+    scroll-behavior: smooth;
+  }
   @media (prefers-reduced-motion: reduce) {
+    /* Story 2.2: 用户启用 reduced-motion 时关闭平滑滚动 */
+    html {
+      scroll-behavior: auto;
+    }
     *, *::before, *::after {
       transition-duration: 0ms !important;
       animation-duration: 0ms !important;
