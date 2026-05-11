@@ -1,0 +1,23 @@
+---
+// Story 2.6: InvasiveBanner — 入侵种顶部全宽法律警示横条 (FR6 + UX-DR1)
+// 视觉规范: bg-blood-700 (#991B1B) + 白字 + role="alert" + 图标+文字+颜色三重传达 (FR34)
+// 位置: BaseLayout banner slot, Header 之下、main 之上
+// dark mode: 不降饱和度（UX spec L523），保持警示强度
+
+interface Props {
+  zh_name: string;
+}
+
+const { zh_name } = Astro.props;
+---
+
+<div role="alert" class="w-full bg-blood-700 text-white py-3 px-6">
+  <div class="max-w-screen-xl mx-auto flex items-start gap-3">
+    <span aria-hidden="true" class="text-h3 leading-none flex-shrink-0">⚠</span>
+    <p class="text-small leading-relaxed">
+      <strong>入侵物种 · {zh_name}</strong>
+      已被列为重点管理外来入侵物种，依据《生物安全法》禁止个人饲养、运输、释放。
+      如发现请联系当地林业部门或拨打 12345。
+    </p>
+  </div>
+</div>

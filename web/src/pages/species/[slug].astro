@@ -4,6 +4,8 @@ import BaseLayout from '@/layouts/base-layout.astro';
 import SpeciesHero from '@/components/species-hero.astro';
 import KeepingParamsTable from '@/components/keeping-params-table.astro';
 import { DualLayerContent } from '@/components/dual-layer-content';
+import InvasiveBanner from '@/components/invasive-banner.astro';
+import InvasiveBadge from '@/components/invasive-badge.astro';
 
 export async function getStaticPaths() {
   const allSpecies = await getCollection('species');
@@ -42,6 +44,8 @@ await render(entry);
   title={`${zh_name} · ${latin_name}`}
   description={morphology[0]}
 >
+  {is_invasive && <InvasiveBanner slot="banner" zh_name={zh_name} />}
+
   <div class="lg:grid lg:grid-cols-[240px_1fr] lg:gap-12">
     <!-- 左 sticky 锚点导航（< lg 隐藏，桌面优先 v1） -->
     <nav
@@ -67,7 +71,10 @@ await render(entry);
     <main class="w-full lg:max-w-[1040px] py-8">
       <!-- §基本信息（本 Story 实施） -->
       <section id="basic-info" class="scroll-mt-16 mb-24">
-        <h1 class="text-display font-bold mb-2">{zh_name}</h1>
+        <h1 class="text-display font-bold mb-2">
+          {zh_name}
+          {is_invasive && <InvasiveBadge />}
+        </h1>
         <h2 class="text-h1 font-latin italic text-muted-foreground mb-8">{latin_name}</h2>
 
         <h3 class="text-h3 font-semibold mb-3">分类</h3>

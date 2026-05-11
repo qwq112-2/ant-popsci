@@ -10,10 +10,12 @@ interface Props {
   pro: string;
 }
 
-// v1 极简 markdown 子集：仅处理 *italic* + 段落分隔（\n\n）
-// 复杂 markdown 不引入 parser（避免依赖膨胀）；fixture 实测仅用 italic 学名 + 段落
+// v1 极简 markdown 子集：处理 **bold** + *italic* + 段落分隔（\n\n）
+// 复杂 markdown 不引入 parser（避免依赖膨胀）；fixture 实测用 italic 学名 + bold 强调 + 段落
+// 注意 ** 必须先处理（避免 * 匹配到 ** 的内层）
 function renderSimpleMarkdown(text: string): string {
   return text
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\*([^*]+)\*/g, '<em class="font-latin italic">$1</em>')
     .split(/\n\n+/)
     .map((para) => `<p class="mb-4 last:mb-0">${para.trim()}</p>`)
