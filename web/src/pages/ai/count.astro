@@ -1,0 +1,24 @@
+---
+import BaseLayout from '@/layouts/base-layout.astro';
+import AiDemoBanner from '@/components/ai/ai-demo-banner.astro';
+import AiDisclaimer from '@/components/ai/ai-disclaimer.astro';
+import { CountUploader } from '@/components/ai/count-uploader';
+---
+
+<BaseLayout
+  title="AI 蚂蚁数量统计（演示）· 蚂蚁科普"
+  description="上传一张蚂蚁照片，AI 自动数数并标注位置（演示模式 · 静态 fixture）"
+>
+  <AiDemoBanner slot="banner" />
+
+  <div class="max-w-3xl mx-auto py-8">
+    <h1 class="text-h1 font-bold mb-3">AI 数量统计（演示）</h1>
+    <p class="text-body text-muted-foreground mb-8">
+      上传一张蚂蚁照片，AI 给出蚂蚁数量与每只位置的标注框。结果由静态 fixture 生成，相同图片返回相同结果（确定性 mock）。
+    </p>
+
+    <CountUploader client:load />
+
+    <AiDisclaimer />
+  </div>
+</BaseLayout>

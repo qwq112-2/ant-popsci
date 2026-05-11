@@ -1,0 +1,19 @@
+---
+// Story 6.7: AI 演示模式黄横条 (UX-DR12)
+// 仅在 /ai/identify 与 /ai/count 渲染（页面手动 mount，非全局）
+// sticky 36px 高 + yellow-400 背景 + 深色字 + role=note + 不可关
+---
+
+<aside
+  role="note"
+  aria-label="演示模式提示"
+  class="sticky top-14 z-30 w-full bg-yellow-400 text-yellow-950 border-b border-yellow-500"
+>
+  <div class="max-w-screen-xl mx-auto px-6 h-9 flex items-center justify-center text-small font-medium">
+    <span class="mr-2" aria-hidden="true">⚠</span>
+    <span>
+      演示模式 · 本页 AI 结果由静态 fixture 生成，非真实推理。
+      <a href="#ai-disclaimer" class="underline hover:text-yellow-900 ml-1">详情见免责说明</a>
+    </span>
+  </div>
+</aside>

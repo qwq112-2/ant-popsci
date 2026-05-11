@@ -1,0 +1,42 @@
+[
+  {
+    "candidates": [
+      { "genus": "Camponotus", "chinese_name": "弓背蚁属", "confidence": 0.87 },
+      { "genus": "Polyrhachis", "chinese_name": "多刺蚁属", "confidence": 0.09 },
+      { "genus": "Formica", "chinese_name": "蚁属", "confidence": 0.04 }
+    ],
+    "_label": "弓背蚁优势"
+  },
+  {
+    "candidates": [
+      { "genus": "Polyrhachis", "chinese_name": "多刺蚁属", "confidence": 0.78 },
+      { "genus": "Camponotus", "chinese_name": "弓背蚁属", "confidence": 0.15 },
+      { "genus": "Crematogaster", "chinese_name": "举腹蚁属", "confidence": 0.07 }
+    ],
+    "_label": "多刺蚁优势"
+  },
+  {
+    "candidates": [
+      { "genus": "Solenopsis", "chinese_name": "火蚁属（含红火蚁）", "confidence": 0.92 },
+      { "genus": "Pheidole", "chinese_name": "大头蚁属", "confidence": 0.05 },
+      { "genus": "Monomorium", "chinese_name": "小家蚁属", "confidence": 0.03 }
+    ],
+    "_label": "火蚁优势（含入侵警示）"
+  },
+  {
+    "candidates": [
+      { "genus": "Pheidole", "chinese_name": "大头蚁属", "confidence": 0.71 },
+      { "genus": "Solenopsis", "chinese_name": "火蚁属", "confidence": 0.18 },
+      { "genus": "Tetramorium", "chinese_name": "铺道蚁属", "confidence": 0.11 }
+    ],
+    "_label": "大头蚁优势"
+  },
+  {
+    "candidates": [
+      { "genus": "Crematogaster", "chinese_name": "举腹蚁属", "confidence": 0.65 },
+      { "genus": "Tapinoma", "chinese_name": "扁头蚁属", "confidence": 0.22 },
+      { "genus": "Camponotus", "chinese_name": "弓背蚁属", "confidence": 0.13 }
+    ],
+    "_label": "举腹蚁优势"
+  }
+]

@@ -1,0 +1,249 @@
+openapi: 3.1.0
+info:
+  title: 蚂蚁科普 AI Mock 服务
+  description: AI 推理 Mock 服务（FastAPI）— 物种识别 / 数量统计；全部结果由静态 fixture 生成，相同图片确定性返回相同结果。FR21-27
+    / FR39-41 / NFR Reliability。
+  version: 0.1.0
+paths:
+  /healthz:
+    get:
+      tags:
+      - meta
+      summary: 健康检查
+      operationId: healthz_healthz_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /ai/v1/identify:
+    post:
+      tags:
+      - ai
+      summary: 物种识别（Mock）
+      description: '上传单张图片返 Top-3 候选属。
+
+
+        - 限制：image/* MIME，5MB 以下
+
+        - 限流：10 次/分钟、50 次/天（per IP）
+
+        - Mock：相同图片确定性返回相同结果（图片 MD5 取模）
+
+        - 数据来源：app/ai/fixtures/identify.json（FR41 公开 git tracked）'
+      operationId: identify_ai_v1_identify_post
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Body_identify_ai_v1_identify_post'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IdentifyResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /ai/v1/count:
+    post:
+      tags:
+      - ai
+      summary: 蚂蚁数量统计（Mock）
+      description: '上传单张图片返蚂蚁数量与标注框。
+
+
+        - 限制：image/* MIME，5MB 以下
+
+        - 限流：10 次/分钟、50 次/天（per IP）
+
+        - Mock：相同图片确定性返回相同结果（图片 MD5 取模）
+
+        - 数据来源：app/ai/fixtures/count.json（FR41 公开 git tracked）'
+      operationId: count_ai_v1_count_post
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Body_count_ai_v1_count_post'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CountResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+components:
+  schemas:
+    Body_count_ai_v1_count_post:
+      properties:
+        image:
+          type: string
+          contentMediaType: application/octet-stream
+          title: Image
+      type: object
+      required:
+      - image
+      title: Body_count_ai_v1_count_post
+    Body_identify_ai_v1_identify_post:
+      properties:
+        image:
+          type: string
+          contentMediaType: application/octet-stream
+          title: Image
+      type: object
+      required:
+      - image
+      title: Body_identify_ai_v1_identify_post
+    CountBox:
+      properties:
+        x:
+          type: integer
+          title: X
+        y:
+          type: integer
+          title: Y
+        w:
+          type: integer
+          title: W
+        h:
+          type: integer
+          title: H
+        confidence:
+          type: number
+          maximum: 1.0
+          minimum: 0.0
+          title: Confidence
+      type: object
+      required:
+      - x
+      - y
+      - w
+      - h
+      - confidence
+      title: CountBox
+    CountResponse:
+      properties:
+        request_id:
+          type: string
+          title: Request Id
+        model_version:
+          type: string
+          title: Model Version
+        timestamp:
+          type: string
+          format: date-time
+          title: Timestamp
+        extra:
+          additionalProperties: true
+          type: object
+          title: Extra
+        count:
+          type: integer
+          minimum: 0.0
+          title: Count
+        boxes:
+          items:
+            $ref: '#/components/schemas/CountBox'
+          type: array
+          title: Boxes
+      type: object
+      required:
+      - model_version
+      - count
+      - boxes
+      title: CountResponse
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    IdentifyCandidate:
+      properties:
+        genus:
+          type: string
+          title: Genus
+        chinese_name:
+          type: string
+          title: Chinese Name
+        confidence:
+          type: number
+          maximum: 1.0
+          minimum: 0.0
+          title: Confidence
+      type: object
+      required:
+      - genus
+      - chinese_name
+      - confidence
+      title: IdentifyCandidate
+    IdentifyResponse:
+      properties:
+        request_id:
+          type: string
+          title: Request Id
+        model_version:
+          type: string
+          title: Model Version
+        timestamp:
+          type: string
+          format: date-time
+          title: Timestamp
+        extra:
+          additionalProperties: true
+          type: object
+          title: Extra
+        candidates:
+          items:
+            $ref: '#/components/schemas/IdentifyCandidate'
+          type: array
+          title: Candidates
+      type: object
+      required:
+      - model_version
+      - candidates
+      title: IdentifyResponse
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+        input:
+          title: Input
+        ctx:
+          type: object
+          title: Context
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError

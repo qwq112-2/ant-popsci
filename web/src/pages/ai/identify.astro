@@ -1,0 +1,24 @@
+---
+import BaseLayout from '@/layouts/base-layout.astro';
+import AiDemoBanner from '@/components/ai/ai-demo-banner.astro';
+import AiDisclaimer from '@/components/ai/ai-disclaimer.astro';
+import { IdentifyUploader } from '@/components/ai/identify-uploader';
+---
+
+<BaseLayout
+  title="AI 物种识别（演示）· 蚂蚁科普"
+  description="上传蚂蚁照片，AI 返回 Top-3 候选属（演示模式 · 静态 fixture）"
+>
+  <AiDemoBanner slot="banner" />
+
+  <div class="max-w-3xl mx-auto py-8">
+    <h1 class="text-h1 font-bold mb-3">AI 物种识别（演示）</h1>
+    <p class="text-body text-muted-foreground mb-8">
+      上传一张蚂蚁照片，AI 给出 Top-3 候选属与置信度。结果由静态 fixture 生成，相同图片返回相同结果（确定性 mock）。
+    </p>
+
+    <IdentifyUploader client:load />
+
+    <AiDisclaimer />
+  </div>
+</BaseLayout>
