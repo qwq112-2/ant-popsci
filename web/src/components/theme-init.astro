@@ -1,0 +1,21 @@
+---
+// SSR 防 FOUC：在首帧渲染前应用 theme，避免 dark 模式刷新白屏闪烁。
+// 由 BaseLayout（Story 1.5 落地后）自动注入到 <head> 首位；本 Story 在 design-test.astro 手动加。
+// 必须 is:inline —— 不让 Astro bundle / defer，直接同步执行。
+---
+<script is:inline>
+  (function () {
+    try {
+      const stored = localStorage.getItem('theme');
+      if (
+        stored === 'dark' ||
+        (stored === null &&
+          window.matchMedia('(prefers-color-scheme: dark)').matches)
+      ) {
+        document.documentElement.classList.add('dark');
+      }
+    } catch {
+      /* localStorage unavailable, fallback to no-op (light mode default) */
+    }
+  })();
+</script>

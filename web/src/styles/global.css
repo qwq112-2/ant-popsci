@@ -1,130 +1,299 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
+
+/* Story 1.3 · Token Sampler safelist（动态拼接的 utility，JIT 扫不到，必须显式声明） */
+@source inline("bg-{vermillion,mantis,earth,blood,warm-gray}-{50,100,200,300,400,500,600,700,800,900,950}");
+@source inline("text-{vermillion,mantis,earth,blood,warm-gray}-{50,100,200,300,400,500,600,700,800,900,950}");
+@source inline("border-{vermillion,mantis,earth,blood,warm-gray}-{50,100,200,300,400,500,600,700,800,900,950}");
+@source inline("text-{display,h1,h2,h3,body,small,xs}");
+@source inline("rounded-{md,lg,xl,2xl,full}");
+@source inline("shadow-{sm,base,md,lg,card-hover}");
+@source inline("max-w-{narrow,base,wide}");
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: var(--font-sans);
-    --font-sans: 'Geist Variable', sans-serif;
-    --color-sidebar-ring: var(--sidebar-ring);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar: var(--sidebar);
-    --color-chart-5: var(--chart-5);
-    --color-chart-4: var(--chart-4);
-    --color-chart-3: var(--chart-3);
-    --color-chart-2: var(--chart-2);
-    --color-chart-1: var(--chart-1);
-    --color-ring: var(--ring);
-    --color-input: var(--input);
-    --color-border: var(--border);
-    --color-destructive: var(--destructive);
-    --color-accent-foreground: var(--accent-foreground);
-    --color-accent: var(--accent);
-    --color-muted-foreground: var(--muted-foreground);
-    --color-muted: var(--muted);
-    --color-secondary-foreground: var(--secondary-foreground);
-    --color-secondary: var(--secondary);
-    --color-primary-foreground: var(--primary-foreground);
-    --color-primary: var(--primary);
-    --color-popover-foreground: var(--popover-foreground);
-    --color-popover: var(--popover);
-    --color-card-foreground: var(--card-foreground);
-    --color-card: var(--card);
-    --color-foreground: var(--foreground);
-    --color-background: var(--background);
-    --radius-sm: calc(var(--radius) * 0.6);
-    --radius-md: calc(var(--radius) * 0.8);
-    --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
-    --radius-3xl: calc(var(--radius) * 2.2);
-    --radius-4xl: calc(var(--radius) * 2.6);
+  /* ─────────────────────────────────────────────────────────────────────
+   * Story 1.3 · 5 色板 × 11 档 = 55 个 color token
+   * 命名按 epics.md（vermillion / mantis / earth / blood / warm-gray）
+   * hex 来自 UX spec L380-L465（Mantis Amber → vermillion / Moss → mantis 等命名映射）
+   * ─────────────────────────────────────────────────────────────────── */
+
+  /* Primary · 蚁腹橙红 vermillion（≈ Tailwind orange） */
+  --color-vermillion-50:  #FFF7ED;
+  --color-vermillion-100: #FFEDD5;
+  --color-vermillion-200: #FED7AA;
+  --color-vermillion-300: #FDBA74;
+  --color-vermillion-400: #FB923C;
+  --color-vermillion-500: #F97316;
+  --color-vermillion-600: #EA580C;
+  --color-vermillion-700: #C2410C;
+  --color-vermillion-800: #9A3412;
+  --color-vermillion-900: #7C2D12;
+  --color-vermillion-950: #431407;
+
+  /* Secondary · 苔藓绿 mantis（≈ Tailwind green） */
+  --color-mantis-50:  #F0FDF4;
+  --color-mantis-100: #DCFCE7;
+  --color-mantis-200: #BBF7D0;
+  --color-mantis-300: #86EFAC;
+  --color-mantis-400: #4ADE80;
+  --color-mantis-500: #22C55E;
+  --color-mantis-600: #16A34A;
+  --color-mantis-700: #15803D;
+  --color-mantis-800: #166534;
+  --color-mantis-900: #14532D;
+  --color-mantis-950: #052E16;
+
+  /* Tertiary · 土棕 earth（UX 自定义；UX 仅给 50-900，950 推算补全） */
+  --color-earth-50:  #FAF7F2;
+  --color-earth-100: #F5F0E6;
+  --color-earth-200: #E8DECC;
+  --color-earth-300: #D4C2A0;
+  --color-earth-400: #B59770;
+  --color-earth-500: #8C6E45;
+  --color-earth-600: #6E5435;
+  --color-earth-700: #553F28;
+  --color-earth-800: #3D2D1C;
+  --color-earth-900: #261C12;
+  --color-earth-950: #1A1209;
+
+  /* Warning · 血橙红 blood（≈ Tailwind red；UX 仅给 50/100/500/600/700，其余推算补全） */
+  --color-blood-50:  #FEF2F2;
+  --color-blood-100: #FEE2E2;
+  --color-blood-200: #FECACA;
+  --color-blood-300: #FCA5A5;
+  --color-blood-400: #F87171;
+  --color-blood-500: #DC2626;
+  --color-blood-600: #B91C1C;
+  --color-blood-700: #991B1B;
+  --color-blood-800: #7F1D1D;
+  --color-blood-900: #5B0F0F;
+  --color-blood-950: #4A0808;
+
+  /* Neutral · 暖灰 warm-gray（UX 推荐 Tailwind stone，此处显式落地） */
+  --color-warm-gray-50:  #FAFAF9;
+  --color-warm-gray-100: #F5F5F4;
+  --color-warm-gray-200: #E7E5E4;
+  --color-warm-gray-300: #D6D3D1;
+  --color-warm-gray-400: #A8A29E;
+  --color-warm-gray-500: #78716C;
+  --color-warm-gray-600: #57534E;
+  --color-warm-gray-700: #44403C;
+  --color-warm-gray-800: #292524;
+  --color-warm-gray-900: #1C1917;
+  --color-warm-gray-950: #0C0A09;
+
+  /* ─────────────────────────────────────────────────────────────────────
+   * Story 1.3 · 字体栈三栈（geist 已删除，替换为中文系统 + Inter + JetBrains Mono）
+   * ─────────────────────────────────────────────────────────────────── */
+  --font-sans:  ui-sans-serif, "PingFang SC", "Microsoft YaHei", "Source Han Sans CN", "Noto Sans CJK SC", system-ui, sans-serif;
+  --font-latin: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:  "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Code", monospace;
+
+  /* ─────────────────────────────────────────────────────────────────────
+   * Story 1.3 · 6 级字号 + line-height + letter-spacing（中文呼吸）
+   * ─────────────────────────────────────────────────────────────────── */
+  --text-display: 3rem;
+  --text-display--line-height: 1.2;
+  --text-display--letter-spacing: -0.02em;
+
+  --text-h1: 2.25rem;
+  --text-h1--line-height: 1.4;
+
+  --text-h2: 1.5rem;
+  --text-h2--line-height: 1.5;
+
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.6;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.75;
+  --text-body--letter-spacing: 0.015em;
+
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.6;
+
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.5;
+  --text-xs--letter-spacing: 0.02em;
+
+  /* ─────────────────────────────────────────────────────────────────────
+   * Story 1.3 · Radius / Shadow / Container / Easing
+   * ─────────────────────────────────────────────────────────────────── */
+  --radius-md:  0.375rem;  /* 6px - badge / tag / chip */
+  --radius-lg:  0.5rem;    /* 8px - button / input / select */
+  --radius-xl:  0.75rem;   /* 12px - card / modal */
+  --radius-2xl: 1rem;      /* 16px - hero / 物种大图卡 */
+
+  --shadow-sm:         0 1px 2px 0 rgba(0,0,0,0.04);
+  --shadow-base:       0 1px 3px 0 rgba(0,0,0,0.05), 0 1px 2px -1px rgba(0,0,0,0.04);
+  --shadow-md:         0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.04);
+  --shadow-lg:         0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.04);
+  --shadow-card-hover: 0 8px 24px -4px rgba(154,52,18,0.10);  /* 暖橙阴影 */
+
+  --container-narrow: 768px;
+  --container-base:   1280px;
+  --container-wide:   1440px;
+
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* ─────────────────────────────────────────────────────────────────────
+   * shadcn 内部 semantic alias（保留，组件库依赖）
+   * ─────────────────────────────────────────────────────────────────── */
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm:  calc(var(--radius) * 0.6);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* ─────────────────────────────────────────────────────────────────────
+ * Story 1.3 · Light Theme :root 块（替换 shadcn OKLCH grayscale 默认）
+ * ─────────────────────────────────────────────────────────────────── */
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+  --radius: 0.5rem;
+
+  --background: var(--color-earth-50);
+  --foreground: var(--color-warm-gray-800);
+  --card: #FFFFFF;
+  --card-foreground: var(--color-warm-gray-800);
+  --popover: #FFFFFF;
+  --popover-foreground: var(--color-warm-gray-800);
+  /* WCAG AA 修订（Story 1.3 实施期发现）：
+   * - vermillion-600 (#EA580C) on white text → 3.56:1 不达标 (AA 需 ≥ 4.5:1)
+   * - vermillion-700 (#C2410C) on white text → 5.18:1 ✓
+   * - mantis-600 同理：3.30:1 → mantis-700 5.02:1 ✓
+   * UX spec L478 原值是 600 档，本 Story 上调一档至 700 档以满足 NFR-A4。 */
+  --primary: var(--color-vermillion-700);
+  --primary-foreground: #FFFFFF;
+  --secondary: var(--color-mantis-700);
+  --secondary-foreground: #FFFFFF;
+  --accent: var(--color-earth-200);
+  --accent-foreground: var(--color-warm-gray-800);
+  --muted: var(--color-warm-gray-100);
+  --muted-foreground: var(--color-warm-gray-500);
+  --border: var(--color-warm-gray-200);
+  --input: var(--color-warm-gray-200);
+  --ring: var(--color-vermillion-500);  /* focus ring 用 outline，WCAG 仅需 3:1，500 档 OK */
+  --destructive: var(--color-blood-600);
+
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: var(--color-warm-gray-800);
+  --sidebar-primary: var(--color-vermillion-700);  /* 同步 WCAG AA 修订 */
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: var(--color-earth-200);
+  --sidebar-accent-foreground: var(--color-warm-gray-800);
+  --sidebar-border: var(--color-warm-gray-200);
+  --sidebar-ring: var(--color-vermillion-500);
+  --chart-1: var(--color-vermillion-500);
+  --chart-2: var(--color-mantis-600);
+  --chart-3: var(--color-earth-500);
+  --chart-4: var(--color-warm-gray-500);
+  --chart-5: var(--color-blood-500);
 }
 
+/* ─────────────────────────────────────────────────────────────────────
+ * Story 1.3 · "森林之夜" Dark Theme（不是 #000000，是暖深棕黑 #1A1612）
+ * ─────────────────────────────────────────────────────────────────── */
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+  --background: #1A1612;
+  --foreground: var(--color-earth-100);
+  --card: #25201A;
+  --card-foreground: var(--color-earth-100);
+  --popover: #25201A;
+  --popover-foreground: var(--color-earth-100);
+  --primary: var(--color-vermillion-400);
+  --primary-foreground: var(--color-vermillion-950);
+  --secondary: var(--color-mantis-400);
+  --secondary-foreground: var(--color-mantis-950);
+  --accent: #3D3327;
+  --accent-foreground: var(--color-earth-100);
+  --muted: #2A241D;
+  --muted-foreground: var(--color-earth-300);
+  --border: #3D3327;
+  --input: #3D3327;
+  --ring: var(--color-vermillion-400);
+  --destructive: #EF4444;
+
+  --sidebar: #25201A;
+  --sidebar-foreground: var(--color-earth-100);
+  --sidebar-primary: var(--color-vermillion-400);
+  --sidebar-primary-foreground: var(--color-vermillion-950);
+  --sidebar-accent: #3D3327;
+  --sidebar-accent-foreground: var(--color-earth-100);
+  --sidebar-border: #3D3327;
+  --sidebar-ring: var(--color-vermillion-400);
+  --chart-1: var(--color-vermillion-400);
+  --chart-2: var(--color-mantis-400);
+  --chart-3: var(--color-earth-400);
+  --chart-4: var(--color-warm-gray-400);
+  --chart-5: var(--color-blood-400);
 }
 
+/* ─────────────────────────────────────────────────────────────────────
+ * Story 1.3 · @layer base 全局规则
+ *   - border 默认色（保留 1.2 行为）
+ *   - 强化 focus-visible（覆盖 shadcn 弱化默认）
+ *   - body 默认 font-sans
+ *   - 中文默认 sans / 学名 latin / 代码 mono 自动应用
+ *   - prefers-reduced-motion 全站守护（!important 必须）
+ * ─────────────────────────────────────────────────────────────────── */
 @layer base {
   * {
-    @apply border-border outline-ring/50;
-    }
+    @apply border-border;
+  }
+  *:focus-visible {
+    outline: 2px solid var(--color-vermillion-500);
+    outline-offset: 2px;
+    border-radius: var(--radius-md);
+  }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+  }
+  i, em, .font-latin {
+    font-family: var(--font-latin);
+  }
+  code, kbd, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0ms !important;
+      animation-duration: 0ms !important;
     }
-  html {
-    @apply font-sans;
-    }
+  }
 }
