@@ -3,6 +3,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '@/layouts/base-layout.astro';
 import SpeciesHero from '@/components/species-hero.astro';
 import KeepingParamsTable from '@/components/keeping-params-table.astro';
+import { DualLayerContent } from '@/components/dual-layer-content';
 
 export async function getStaticPaths() {
   const allSpecies = await getCollection('species');
@@ -17,7 +18,7 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { zh_name, latin_name, taxonomy, morphology, images, is_invasive, size_comparison, keeping_params } = entry.data;
+const { zh_name, latin_name, taxonomy, morphology, images, is_invasive, size_comparison, keeping_params, dual_layer } = entry.data;
 
 // 8 section 定义（顺序固定 + 入侵种过滤标记）
 const sections = [
@@ -110,10 +111,10 @@ await render(entry);
         <p class="text-muted-foreground">Story 3.4 ChinaProvinceMap 整合 + 自然分布数据将在此 section 渲染。</p>
       </section>
 
-      <!-- §行为 占位（Story 2.5 DualLayer） -->
+      <!-- §行为 — Story 2.5 DualLayerContent 实施 -->
       <section id="behavior" class="scroll-mt-16 mb-24">
-        <h2 class="text-h2 font-semibold mb-4">行为</h2>
-        <p class="text-muted-foreground">Story 2.5 DualLayerContent 双层文案 Tab 将在此 section 渲染。</p>
+        <h2 class="text-h2 font-semibold mb-6">行为与生活史</h2>
+        <DualLayerContent client:load child={dual_layer.child} pro={dual_layer.pro} />
       </section>
 
       {!is_invasive && keeping_params && (
