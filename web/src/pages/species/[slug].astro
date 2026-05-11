@@ -6,6 +6,8 @@ import KeepingParamsTable from '@/components/keeping-params-table.astro';
 import { DualLayerContent } from '@/components/dual-layer-content';
 import InvasiveBanner from '@/components/invasive-banner.astro';
 import InvasiveBadge from '@/components/invasive-badge.astro';
+import ExternalResourcesAggregator from '@/components/external-resources-aggregator.astro';
+import JsonLd from '@/components/seo/json-ld.astro';
 
 export async function getStaticPaths() {
   const allSpecies = await getCollection('species');
@@ -20,7 +22,33 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { zh_name, latin_name, taxonomy, morphology, images, is_invasive, size_comparison, keeping_params, dual_layer } = entry.data;
+const {
+  zh_name,
+  latin_name,
+  taxonomy,
+  morphology,
+  images,
+  is_invasive,
+  size_comparison,
+  keeping_params,
+  dual_layer,
+  external_resources,
+  citations,
+} = entry.data;
+
+// Story 2.8: SEO og:image 绝对 URL + JsonLd BiologicalSpecies 结构化数据
+const ogImageAbs = new URL(images[0].src, Astro.site).href;
+const allImagesAbs = images.map((img) => new URL(img.src, Astro.site).href);
+
+const speciesJsonLd = {
+  additionalType: 'BiologicalSpecies',
+  name: zh_name,
+  alternateName: latin_name,
+  image: allImagesAbs,
+  description: morphology[0],
+  citation: citations.map((c) => c.text),
+  ...(taxonomy.subfamily && { taxonomicRank: taxonomy.subfamily }),
+};
 
 // 8 section 定义（顺序固定 + 入侵种过滤标记）
 const sections = [
@@ -43,8 +71,13 @@ await render(entry);
 <BaseLayout
   title={`${zh_name} · ${latin_name}`}
   description={morphology[0]}
+  ogImage={ogImageAbs}
+  ogType="article"
 >
   {is_invasive && <InvasiveBanner slot="banner" zh_name={zh_name} />}
+
+  <!-- Story 2.8: BiologicalSpecies JSON-LD 结构化数据 (FR30) -->
+  <JsonLd type="Article" data={speciesJsonLd} />
 
   <div class="lg:grid lg:grid-cols-[240px_1fr] lg:gap-12">
     <!-- 左 sticky 锚点导航（< lg 隐藏，桌面优先 v1） -->
@@ -140,11 +173,51 @@ await render(entry);
         </section>
       )}
 
-      <!-- §外部资料 占位（Story 2.7） -->
-      <section id="external-resources" class="scroll-mt-16 mb-24">
-        <h2 class="text-h2 font-semibold mb-4">外部资料</h2>
-        <p class="text-muted-foreground">Story 2.7 ExternalResourcesAggregator 将在此 section 渲染。</p>
-      </section>
+      <!-- §外部资料 — Story 2.7 ExternalResourcesAggregator 实施 -->
+      {external_resources.length > 0 && (
+        <section id="external-resources" class="scroll-mt-16 mb-24">
+          <h2 class="text-h2 font-semibold mb-6">外部资料</h2>
+          <ExternalResourcesAggregator resources={external_resources} />
+        </section>
+      )}
+
+      <!-- Story 2.8: 图片来源 / 学术引用 折叠区（FR28 内容追溯展示） -->
+      <details class="mt-12 pt-8 border-t border-border">
+        <summary class="cursor-pointer text-h3 font-semibold hover:text-primary transition-colors">
+          图片来源 / 学术引用（FR28 内容追溯）
+        </summary>
+        <div class="mt-6 space-y-6">
+          <div>
+            <h3 class="text-h3 font-medium mb-3">图片来源（{images.length} 张）</h3>
+            <ul class="list-disc pl-6 space-y-2 text-small">
+              {images.map((img) => (
+                <li>
+                  <strong>{img.alt}</strong>
+                  <span class="text-muted-foreground"> · 来源：{img.source} · 致谢：{img.credit}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {citations.length > 0 && (
+            <div>
+              <h3 class="text-h3 font-medium mb-3">学术引用（{citations.length} 条）</h3>
+              <ul class="list-disc pl-6 space-y-2 text-small">
+                {citations.map((c) => (
+                  <li>
+                    {c.url ? (
+                      <a href={c.url} target="_blank" rel="noopener noreferrer" class="text-primary underline hover:text-vermillion-800 transition-colors">
+                        {c.text}
+                      </a>
+                    ) : (
+                      <span>{c.text}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </details>
 
       <!-- §相关物种 占位（Story 5.5） -->
       <section id="related-species" class="scroll-mt-16 mb-24">

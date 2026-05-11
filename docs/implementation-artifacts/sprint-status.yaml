@@ -1,5 +1,5 @@
 # generated: 2026-05-11
-# last_updated: 2026-05-11 (Story 2.6 → review)
+# last_updated: 2026-05-11 (Story 2.7 + 2.8 → review · Epic 2 全 8 stories review)
 # project: ant-popsci
 # project_key: NOKEY
 # tracking_system: file-system
@@ -38,7 +38,7 @@
 #   Epic 1 → Epic 2 → Epic 3 / 4 / 5 / 6（可并行）→ Epic 7
 
 generated: 2026-05-11
-last_updated: 2026-05-11 # Story 2.6 → review
+last_updated: 2026-05-11 # Story 2.7 + 2.8 → review · Epic 2 全 8 stories review
 project: ant-popsci
 project_key: NOKEY
 tracking_system: file-system
@@ -71,8 +71,8 @@ development_status:
   2-4-结构化饲养参数表-difficultyrating: review
   2-5-duallayercontent-双层文案-tab: review
   2-6-入侵种警示完整闭环: review
-  2-7-externalresourcesaggregator-外链聚合: backlog
-  2-8-物种页-seo-json-ld-内容追溯展示-a11y-达标: backlog
+  2-7-externalresourcesaggregator-外链聚合: review
+  2-8-物种页-seo-json-ld-内容追溯展示-a11y-达标: review
   epic-2-retrospective: optional
 
   # ─────────────────────────────────────────────────────────────────

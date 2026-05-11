@@ -1,0 +1,60 @@
+---
+// Story 2.7: ExternalResourcesAggregator — 物种页底部精选外链 (FR5 + UX-DR7)
+// 4 种 source_type badge: paper/blog/video/guide 各色 + 中文文字标签 (FR34)
+// 空数组时整个组件不渲染（不显示空标题）
+
+interface ExternalResource {
+  title: string;
+  url: string;
+  source_type: 'paper' | 'blog' | 'video' | 'guide';
+  summary: string;
+}
+
+interface Props {
+  resources: ExternalResource[];
+}
+
+const { resources } = Astro.props;
+
+const badgeMap: Record<string, { label: string; class: string }> = {
+  paper: { label: '论文', class: 'bg-mantis-600 text-white' },
+  blog: { label: '博客', class: 'bg-earth-500 text-white' },
+  video: { label: '视频', class: 'bg-vermillion-500 text-white' },
+  guide: { label: '图鉴', class: 'bg-warm-gray-600 text-white' },
+};
+
+// 从 URL 解析 host（容错：不合法 URL 显示原 string）
+function getHost(url: string): string {
+  try {
+    return new URL(url).host;
+  } catch {
+    return url;
+  }
+}
+---
+
+{resources.length > 0 && (
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    {resources.map((res) => {
+      const badge = badgeMap[res.source_type];
+      return (
+        <a
+          href={res.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${badge.label}: ${res.title}（新窗口打开 ${getHost(res.url)}）`}
+          class="block p-4 bg-card border border-border rounded-xl hover:shadow-card-hover hover:border-vermillion-300 dark:hover:border-vermillion-700 transition-all"
+        >
+          <div class="flex items-start justify-between gap-3 mb-2">
+            <span class={`inline-block px-2 py-0.5 text-xs font-medium rounded-md ${badge.class}`}>
+              {badge.label}
+            </span>
+            <span class="text-xs font-mono text-muted-foreground">{getHost(res.url)}</span>
+          </div>
+          <h3 class="text-h3 font-semibold mb-2 leading-snug">{res.title}</h3>
+          <p class="text-small text-muted-foreground leading-relaxed">{res.summary}</p>
+        </a>
+      );
+    })}
+  </div>
+)}
