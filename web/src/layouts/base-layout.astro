@@ -1,0 +1,43 @@
+---
+import ThemeInit from '@/components/theme-init.astro';
+import Header from '@/components/header.astro';
+import Footer from '@/components/footer.astro';
+import '@/styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  bodyClass?: string;
+}
+
+const { title, description, ogImage, ogType = 'website', bodyClass } = Astro.props;
+
+// Story 1.6: canonical URL（基于 astro.config.mjs site + 当前 pathname）
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<html lang="zh-CN">
+  <head>
+    <ThemeInit />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+  </head>
+  <body class:list={['min-h-screen flex flex-col bg-background text-foreground antialiased', bodyClass]}>
+    <Header />
+    <main role="main" class="flex-1 max-w-screen-xl mx-auto px-6 py-8 w-full">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

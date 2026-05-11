@@ -1,17 +1,24 @@
 ---
-
+import BaseLayout from '@/layouts/base-layout.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="蚂蚁科普网站"
+  description="中文蚂蚁科学普及与饲养参考。物种识别、婚飞日历、装备清单、AI 演示等工具一站式提供。"
+>
+  <section class="py-16">
+    <h1 class="text-display font-bold mb-4">蚂蚁科普网站</h1>
+    <p class="text-h3 text-muted-foreground mb-8">
+      中文蚁迷的"识—养—查—逛"全链路工具站
+    </p>
+    <p class="text-body mb-8">
+      v1 开发中。首页 60/40 不对称双轨入口在 Story 3.2 落地。
+    </p>
+    <a
+      href="/design-test"
+      class="text-primary underline hover:text-vermillion-800 transition-colors"
+    >
+      → 查看 Design Token Sampler（Story 1.3-1.5 累计视觉验收）
+    </a>
+  </section>
+</BaseLayout>

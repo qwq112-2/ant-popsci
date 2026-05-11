@@ -1,10 +1,9 @@
 ---
+import BaseLayout from '@/layouts/base-layout.astro';
+import JsonLd from '@/components/seo/json-ld.astro';
 import { Image } from 'astro:assets';
 import { DemoButton } from '@/components/demo-button';
-import { ThemeToggle } from '@/components/theme-toggle';
-import ThemeInit from '@/components/theme-init.astro';
 import testImage from '@/assets/test-image.jpg';
-import '@/styles/global.css';
 
 const swatches = ['vermillion', 'mantis', 'earth', 'blood', 'warm-gray'] as const;
 const shades = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const;
@@ -23,24 +22,14 @@ const shadowLevels = ['shadow-sm', 'shadow-base', 'shadow-md', 'shadow-lg', 'sha
 const radiusLevels = ['rounded-md', 'rounded-lg', 'rounded-xl', 'rounded-2xl', 'rounded-full'] as const;
 ---
 
-<html lang="zh-CN">
-  <head>
-    <ThemeInit />
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Design Token Sampler · ant-popsci</title>
-  </head>
-  <body class="bg-background text-foreground p-8 min-h-screen">
-
-    <!-- Story 1.4 真 ThemeToggle（替换 1.3 临时按钮）—— Story 1.5 BaseLayout 落地后移到 Header 右侧 -->
-    <div class="fixed top-4 right-4 z-50">
-      <ThemeToggle client:load />
-    </div>
-
-    <header class="mb-12">
-      <h1 class="text-display font-bold mb-2">蚂蚁科普 · 设计系统 Token Sampler</h1>
+<BaseLayout
+  title="Design Token Sampler · 蚂蚁科普"
+  description="Story 1.3 + 1.4 + 1.5 累计视觉验收页：5 色板 / 字号 / shadow / radius / motion / focus / ThemeToggle / BaseLayout / Header / Footer 全套 token sampler。Story 1.7 删除前用于全栈视觉总验收。"
+>
+    <header class="mb-12 mt-4">
+      <h1 class="text-display font-bold mb-2">设计系统 Token Sampler</h1>
       <p class="text-body text-muted-foreground">
-        Story 1.3 实施视觉验收页。包含 1.2 既有联调 + 6 个 Token Sampler section。Story 1.7 删除前用于全栈视觉总验收。
+        Story 1.3 + 1.4 + 1.5 累计实施视觉验收。Header / Footer 由 BaseLayout 提供（Story 1.5 接管）。
       </p>
     </header>
 
@@ -233,15 +222,38 @@ const radiusLevels = ['rounded-md', 'rounded-lg', 'rounded-xl', 'rounded-2xl', '
       </div>
     </section>
 
-    <footer class="mt-24 pt-8 border-t border-border">
+    <!-- ─────────────────────────────────────────────────────────── -->
+    <!-- Story 1.6 · JsonLd Article fixture                          -->
+    <!-- ─────────────────────────────────────────────────────────── -->
+    <section class="mb-16">
+      <h2 class="text-h2 font-semibold mb-4">Story 1.6 · JsonLd Article fixture</h2>
+      <p class="text-small text-muted-foreground mb-4">
+        本 section 输出一个 JSON-LD <code class="font-mono">Article</code> schema 用于 SEO 验证。View Source 应见 <code class="font-mono">&lt;script type="application/ld+json"&gt;</code>。
+        请用 <a href="https://validator.schema.org" target="_blank" rel="noopener noreferrer" class="text-primary underline">Schema Markup Validator</a> 验证（粘贴本页完整 HTML，期望 0 error）。
+      </p>
+      <JsonLd
+        type="Article"
+        data={{
+          headline: 'Story 1.6 SEO 框架 fixture',
+          description: 'JsonLd 组件演示 + Schema Validator 手测 fixture',
+          datePublished: '2026-05-11',
+          author: { '@type': 'Person', name: '宁子昂' },
+          image: ['https://example.com/sample.jpg'],
+        }}
+      />
+    </section>
+
+    <section class="mt-16 pt-8 border-t border-border">
       <p class="text-small text-muted-foreground">
-        Story 1.3 设计系统 Token Sampler ·
+        Story 1.3-1.6 累计 Token + SEO Sampler ·
         <a href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener noreferrer" class="text-primary underline">
           WebAIM Contrast Checker
         </a>
+        ·
+        <a href="https://validator.schema.org" target="_blank" rel="noopener noreferrer" class="text-primary underline">
+          Schema Markup Validator
+        </a>
         · 本页将在 Story 1.7 删除
       </p>
-    </footer>
-
-  </body>
-</html>
+    </section>
+</BaseLayout>

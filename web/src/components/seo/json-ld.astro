@@ -1,0 +1,18 @@
+---
+interface Props {
+  type: string;
+  data: Record<string, unknown>;
+}
+
+const { type, data } = Astro.props;
+
+const ldJson = {
+  '@context': 'https://schema.org',
+  '@type': type,
+  ...data,
+};
+
+const safeJson = JSON.stringify(ldJson).replace(/<\//g, '<\\/');
+---
+
+<script type="application/ld+json" set:html={safeJson} />
