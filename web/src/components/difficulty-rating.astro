@@ -1,0 +1,38 @@
+---
+// Story 2.4: DifficultyRating — 5 蚂蚁 SVG icon + 颜色梯度 + 文字标签（FR34 不依赖颜色）
+// 颜色梯度按 epics.md L495：1=mantis-400 浅绿 / 2=mantis-500 / 3=vermillion-500 主品牌橙 / 4=mantis-700 / 5=mantis-900 墨绿
+
+interface Props {
+  value: number;  // 1-5
+}
+
+const { value } = Astro.props;
+
+const colorClasses = [
+  'bg-mantis-400',
+  'bg-mantis-500',
+  'bg-vermillion-500',
+  'bg-mantis-700',
+  'bg-mantis-900',
+];
+
+const label = value <= 2 ? '入门' : value === 3 ? '进阶' : '高难';
+const filledColor = colorClasses[value - 1];
+---
+
+<div class="flex items-center gap-3" aria-label={`难度 ${value} / 5 (${label})`}>
+  <div class="flex gap-1">
+    {Array.from({ length: 5 }).map((_, i) => (
+      <div class={`w-7 h-7 rounded-md flex items-center justify-center transition-colors ${i < value ? filledColor : 'bg-muted'}`}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class={i < value ? 'text-white' : 'text-muted-foreground'} aria-hidden="true">
+          <path d="m8 2 1.88 1.88" />
+          <path d="M14.12 3.88 16 2" />
+          <path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1" />
+          <path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6" />
+          <path d="M12 20v-9" />
+        </svg>
+      </div>
+    ))}
+  </div>
+  <span class="text-small font-medium">{label}</span>
+</div>

@@ -1,0 +1,59 @@
+---
+// Story 2.4: KeepingParamsTable — 6 项结构化饲养参数表 + 婚飞月份 1-12 点阵
+import DifficultyRating from './difficulty-rating.astro';
+
+interface KeepingParams {
+  mating_flight_months: number[];
+  temperature: string;
+  humidity: string;
+  diet: string;
+  nest_type: string;
+  difficulty: number;
+  traps: string[];  // 由 [slug].astro #traps section 渲染，不在本组件
+}
+
+interface Props {
+  params: KeepingParams;
+}
+
+const { params } = Astro.props;
+---
+
+<dl class="grid grid-cols-[100px_1fr] gap-x-6 gap-y-6 text-body">
+  <dt class="text-muted-foreground font-medium">婚飞月份</dt>
+  <dd>
+    <div class="grid grid-cols-12 gap-1.5 max-w-md">
+      {Array.from({ length: 12 }).map((_, i) => {
+        const month = i + 1;
+        const isActive = params.mating_flight_months.includes(month);
+        return (
+          <div class="flex flex-col items-center gap-1">
+            <div
+              class={`w-4 h-4 rounded-full ${isActive ? 'bg-vermillion-500' : 'bg-warm-gray-300 dark:bg-warm-gray-700'}`}
+              aria-label={isActive ? `${month} 月（婚飞期）` : `${month} 月`}
+            ></div>
+            <span class="text-xs text-muted-foreground font-mono">{month}</span>
+          </div>
+        );
+      })}
+    </div>
+    <p class="text-xs text-muted-foreground mt-2">
+      高亮月份为婚飞期（{params.mating_flight_months.join(' / ')} 月）
+    </p>
+  </dd>
+
+  <dt class="text-muted-foreground font-medium">温度</dt>
+  <dd class="font-mono">{params.temperature}</dd>
+
+  <dt class="text-muted-foreground font-medium">湿度</dt>
+  <dd class="font-mono">{params.humidity}</dd>
+
+  <dt class="text-muted-foreground font-medium">食性</dt>
+  <dd>{params.diet}</dd>
+
+  <dt class="text-muted-foreground font-medium">巢型</dt>
+  <dd>{params.nest_type}</dd>
+
+  <dt class="text-muted-foreground font-medium">难度</dt>
+  <dd><DifficultyRating value={params.difficulty} /></dd>
+</dl>
