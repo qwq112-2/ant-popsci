@@ -1,0 +1,139 @@
+---
+// Story 2.3: SpeciesHero — 三视图等距 + 比例尺 + 视觉对比图
+// 占位策略（v1）：用内联 SVG Bug icon 模拟图片占位（站主未拍摄真实蚁照），
+// 未来 Story 7.5 内容质量验收时由站主用真实 jpg 替换 src 即可（schema 不变）。
+
+interface ImageEntry {
+  src: string;
+  alt: string;
+  source: 'original' | 'licensed' | 'cc' | 'pd';
+  credit: string;
+  view?: 'dorsal' | 'lateral' | 'head';
+  scale_mm?: number;
+}
+
+interface SizeComparison {
+  queen_mm: number;
+  worker_mm: number;
+}
+
+interface Props {
+  images: ImageEntry[];
+  size_comparison?: SizeComparison;
+  is_invasive: boolean;
+}
+
+const { images, size_comparison, is_invasive } = Astro.props;
+
+const viewLabels: Record<string, string> = {
+  dorsal: '背视',
+  lateral: '侧视',
+  head: '头视',
+};
+
+// 筛选有 view 字段的三视图（按 dorsal/lateral/head 顺序排列）
+const viewOrder = ['dorsal', 'lateral', 'head'] as const;
+const tripleView = viewOrder
+  .map((v) => images.find((img) => img.view === v))
+  .filter((img): img is ImageEntry => img !== undefined);
+
+// 入侵种或无 view 字段时退化为单图标本展示
+const fallbackImage = tripleView.length === 0 ? images[0] : null;
+
+// size_comparison 比例条计算（仅非入侵种且 size_comparison 存在时）
+const showComparison = !is_invasive && size_comparison !== undefined;
+const maxBarPx = 320;
+const queenBarWidth = size_comparison
+  ? (size_comparison.queen_mm / Math.max(size_comparison.queen_mm, size_comparison.worker_mm)) * maxBarPx
+  : 0;
+const workerBarWidth = size_comparison
+  ? (size_comparison.worker_mm / Math.max(size_comparison.queen_mm, size_comparison.worker_mm)) * maxBarPx
+  : 0;
+---
+
+{tripleView.length > 0 && (
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+    {tripleView.map((img) => (
+      <figure class="flex flex-col items-center">
+        <a
+          href={img.src}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="block w-full aspect-square bg-muted rounded-xl border border-border overflow-hidden cursor-zoom-in transition-transform hover:scale-105 flex items-center justify-center group"
+          aria-label={`${img.alt}（点击新窗口查看原图）`}
+        >
+          <!-- v1 占位：Lucide Bug icon SVG 内联 -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-muted-foreground group-hover:text-vermillion-600 transition-colors">
+            <path d="m8 2 1.88 1.88"/>
+            <path d="M14.12 3.88 16 2"/>
+            <path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/>
+            <path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/>
+            <path d="M12 20v-9"/>
+            <path d="M6.53 9C4.6 8.8 3 7.1 3 5"/>
+            <path d="M6 13H2"/>
+            <path d="M3 21c0-2.1 1.7-3.9 3.8-4"/>
+            <path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"/>
+            <path d="M22 13h-4"/>
+            <path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"/>
+          </svg>
+        </a>
+        <figcaption class="mt-2 text-small text-muted-foreground text-center">
+          {viewLabels[img.view!]}
+          <span class="block text-xs">（占位 · 待真实拍摄）</span>
+        </figcaption>
+        {img.scale_mm && (
+          <div class="mt-2 flex items-center gap-2">
+            <div class="h-0.5 bg-foreground" style={`width: ${Math.min(img.scale_mm * 4, 60)}px;`}></div>
+            <span class="text-xs font-mono text-muted-foreground">{img.scale_mm} mm</span>
+          </div>
+        )}
+      </figure>
+    ))}
+  </div>
+)}
+
+{fallbackImage && (
+  <figure class="mb-12 flex flex-col items-center">
+    <div class="w-full max-w-md aspect-square bg-muted rounded-xl border border-border flex items-center justify-center">
+      <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-muted-foreground">
+        <path d="m8 2 1.88 1.88"/>
+        <path d="M14.12 3.88 16 2"/>
+        <path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/>
+        <path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/>
+        <path d="M12 20v-9"/>
+      </svg>
+    </div>
+    <figcaption class="mt-2 text-small text-muted-foreground text-center">
+      标本图（占位 · 待真实拍摄）
+    </figcaption>
+  </figure>
+)}
+
+{showComparison && (
+  <div class="bg-card border border-border rounded-xl p-6 mb-12">
+    <h3 class="text-h3 font-semibold mb-4">体型对比</h3>
+    <p class="text-small text-muted-foreground mb-6">
+      蚁后 vs 工蚁的实际毫米尺寸对比（按比例可视化）
+    </p>
+    <div class="space-y-4">
+      <div class="flex items-center gap-4">
+        <span class="text-small w-16 text-muted-foreground">蚁后</span>
+        <div
+          class="h-6 bg-vermillion-600 rounded-md"
+          style={`width: ${queenBarWidth}px;`}
+          aria-label={`蚁后体长 ${size_comparison!.queen_mm} 毫米`}
+        ></div>
+        <span class="text-small font-mono">{size_comparison!.queen_mm} mm</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="text-small w-16 text-muted-foreground">工蚁</span>
+        <div
+          class="h-6 bg-mantis-700 rounded-md"
+          style={`width: ${workerBarWidth}px;`}
+          aria-label={`工蚁体长 ${size_comparison!.worker_mm} 毫米`}
+        ></div>
+        <span class="text-small font-mono">{size_comparison!.worker_mm} mm</span>
+      </div>
+    </div>
+  </div>
+)}

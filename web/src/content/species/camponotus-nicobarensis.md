@@ -20,7 +20,24 @@ images:
     alt: 尼科巴弓背蚁工蚁背视图，体长 6-8mm，体色橙红
     source: original
     credit: 宁子昂 / 2025-06 福建漳州（v1 占位，实际拍摄待补）
+    view: dorsal
+    scale_mm: 10
+  - src: /images/species/camponotus-nicobarensis/lateral.jpg
+    alt: 尼科巴弓背蚁工蚁侧视图，可见胸节背面光滑
+    source: original
+    credit: 宁子昂 / 2025-06 福建漳州（v1 占位）
+    view: lateral
+    scale_mm: 10
+  - src: /images/species/camponotus-nicobarensis/head.jpg
+    alt: 尼科巴弓背蚁工蚁头视图，触角 12 节，下颚发达
+    source: original
+    credit: 宁子昂 / 2025-06 福建漳州（v1 占位）
+    view: head
+    scale_mm: 10
 is_invasive: false
+size_comparison:
+  queen_mm: 18
+  worker_mm: 7
 keeping_params:
   mating_flight_months: [4, 5, 6]
   temperature: "24-28°C"

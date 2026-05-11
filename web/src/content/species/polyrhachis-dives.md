@@ -20,7 +20,24 @@ images:
     alt: 双齿多刺蚁工蚁背视图，胸节背面 2 对刺突明显
     source: original
     credit: 宁子昂 / 2025-07 福建武夷山（v1 占位，实际拍摄待补）
+    view: dorsal
+    scale_mm: 10
+  - src: /images/species/polyrhachis-dives/lateral.jpg
+    alt: 双齿多刺蚁工蚁侧视图，刺突结构清晰
+    source: original
+    credit: 宁子昂 / 2025-07 福建武夷山（v1 占位）
+    view: lateral
+    scale_mm: 10
+  - src: /images/species/polyrhachis-dives/head.jpg
+    alt: 双齿多刺蚁工蚁头视图
+    source: original
+    credit: 宁子昂 / 2025-07 福建武夷山（v1 占位）
+    view: head
+    scale_mm: 10
 is_invasive: false
+size_comparison:
+  queen_mm: 14
+  worker_mm: 8
 keeping_params:
   mating_flight_months: [5, 6, 7]
   temperature: "23-27°C"

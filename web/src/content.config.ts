@@ -22,6 +22,8 @@ const imageSchema = z.object({
   alt: z.string().min(1),         // 必填，FR34 a11y
   source: z.enum(['original', 'licensed', 'cc', 'pd']),  // FR28 内容追溯
   credit: z.string().min(1),      // 如 "宁子昂 / 2025-06 福建漳州"
+  view: z.enum(['dorsal', 'lateral', 'head']).optional(),  // Story 2.3: SpeciesHero 三视图标记
+  scale_mm: z.number().int().min(1).optional(),            // Story 2.3: 图中代表多少 mm（比例尺）
 });
 
 const keepingParamsSchema = z.object({
@@ -64,6 +66,10 @@ const speciesSchema = z
     images: z.array(imageSchema).min(1),
     is_invasive: z.boolean(),
     keeping_params: keepingParamsSchema.optional(),  // 由 refine 守护条件必填
+    size_comparison: z.object({                       // Story 2.3: 蚁后 vs 工蚁体型对比（mm）
+      queen_mm: z.number().min(0.1),
+      worker_mm: z.number().min(0.1),
+    }).optional(),
     dual_layer: dualLayerSchema,
     external_resources: z.array(externalResourceSchema),  // 可空数组
     citations: z.array(citationSchema),                    // 可空数组（v1 不强制 ≥ 1）
@@ -75,6 +81,10 @@ const speciesSchema = z
   .refine((data) => data.is_invasive || data.keeping_params !== undefined, {
     message: '非入侵种必须填写 keeping_params（FR3 饲养参数表）',
     path: ['keeping_params'],
+  })
+  .refine((data) => !(data.is_invasive && data.size_comparison), {
+    message: '入侵种禁止填写 size_comparison（FR7 反向守护：入侵种不展示体型对比）',
+    path: ['size_comparison'],
   });
 
 // ─────────────────────────────────────────────────────────────

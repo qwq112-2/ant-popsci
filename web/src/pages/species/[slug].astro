@@ -1,6 +1,7 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '@/layouts/base-layout.astro';
+import SpeciesHero from '@/components/species-hero.astro';
 
 export async function getStaticPaths() {
   const allSpecies = await getCollection('species');
@@ -15,7 +16,7 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { zh_name, latin_name, taxonomy, morphology, is_invasive } = entry.data;
+const { zh_name, latin_name, taxonomy, morphology, images, is_invasive, size_comparison } = entry.data;
 
 // 8 section 定义（顺序固定 + 入侵种过滤标记）
 const sections = [
@@ -92,10 +93,14 @@ await render(entry);
         </ul>
       </section>
 
-      <!-- §形态识别 占位（Story 2.3 SpeciesHero） -->
+      <!-- §形态识别 — Story 2.3 SpeciesHero 实施 -->
       <section id="morphology" class="scroll-mt-16 mb-24">
-        <h2 class="text-h2 font-semibold mb-4">形态识别（详细）</h2>
-        <p class="text-muted-foreground">Story 2.3 SpeciesHero 三视图 + 比例尺 + 视觉对比图将在此 section 渲染。</p>
+        <h2 class="text-h2 font-semibold mb-6">形态识别（详细）</h2>
+        <SpeciesHero
+          images={images}
+          size_comparison={size_comparison}
+          is_invasive={is_invasive}
+        />
       </section>
 
       <!-- §分布与栖息 占位（Story 3.4） -->
