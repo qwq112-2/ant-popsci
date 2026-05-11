@@ -16,10 +16,10 @@ morphology:
   - 行进时常呈密集长队，不咬人但能形成超大群落
   - 与多种本土蚁直接竞争，常将其排挤出栖息地
 images:
-  - src: /images/species/linepithema-humile/warning.jpg
-    alt: 阿根廷蚁警示图——浅褐色工蚁密集排队
+  - src: /images/species/linepithema-humile/hero.webp
+    alt: 阿根廷蚁工蚁——浅褐色、单一形态、典型行进队列
     source: cc
-    credit: Wikimedia Commons CC BY-SA（v1 占位，实际图片待补）
+    credit: Exilpatriot · CC BY-SA 4.0 · via Wikimedia Commons
 is_invasive: true
 distribution:
   provinces:

@@ -2,10 +2,10 @@
 title: 种内战争 — 蚂蚁的领地之争
 description: 同种蚂蚁之间会爆发战争吗？答案是：会，而且远比你想象的频繁、组织化、致命。两个相邻的多刺蚁巢可能为了一棵树打整整一夏天。
 cover:
-  src: /images/articles/territory-wars/cover.jpg
-  alt: 两群多刺蚁工蚁在叶片边缘对峙
-  source: original
-  credit: 宁子昂 / 2025-07 武夷山（v1 占位）
+  src: /images/articles/intraspecific-territory-wars/hero.webp
+  alt: 两群蚂蚁工蚁对峙——种内战争场景
+  source: pd
+  credit: Chetvorno · CC0 · via Wikimedia Commons
 publish_date: 2025-10-15
 topic_tags:
   - 种内冲突

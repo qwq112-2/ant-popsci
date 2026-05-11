@@ -16,24 +16,10 @@ morphology:
   - 胸节背面有 2 对粗大刺突，区别于弓背蚁属（Camponotus）
   - 后腹柄节具长刺
 images:
-  - src: /images/species/polyrhachis-dives/dorsal.jpg
-    alt: 双齿多刺蚁工蚁背视图，胸节背面 2 对刺突明显
-    source: original
-    credit: 宁子昂 / 2025-07 福建武夷山（v1 占位，实际拍摄待补）
-    view: dorsal
-    scale_mm: 10
-  - src: /images/species/polyrhachis-dives/lateral.jpg
-    alt: 双齿多刺蚁工蚁侧视图，刺突结构清晰
-    source: original
-    credit: 宁子昂 / 2025-07 福建武夷山（v1 占位）
-    view: lateral
-    scale_mm: 10
-  - src: /images/species/polyrhachis-dives/head.jpg
-    alt: 双齿多刺蚁工蚁头视图
-    source: original
-    credit: 宁子昂 / 2025-07 福建武夷山（v1 占位）
-    view: head
-    scale_mm: 10
+  - src: /images/species/polyrhachis-dives/hero.webp
+    alt: 双齿多刺蚁工蚁——体色黑亮、胸节背面 2 对粗大刺突
+    source: cc
+    credit: Wikimedia Commons 贡献者 · CC BY 4.0
 is_invasive: false
 size_comparison:
   queen_mm: 14

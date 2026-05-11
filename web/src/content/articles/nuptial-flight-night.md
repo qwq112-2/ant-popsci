@@ -2,10 +2,10 @@
 title: 弓背蚁的婚飞夜 — 蚂蚁一生唯一的飞行
 description: 大多数蚂蚁工蚁一辈子不会飞。但每年初夏的某个傍晚，新生的有翅蚁后和雄蚁会冲出巢穴，开始她们一生中**唯一一次飞行**——婚飞。
 cover:
-  src: /images/articles/nuptial-flight/cover.jpg
-  alt: 弓背蚁有翅雌蚁傍晚冲出巢口准备婚飞
-  source: original
-  credit: 宁子昂 / 2025-05 福建（v1 占位）
+  src: /images/articles/nuptial-flight-night/hero.webp
+  alt: 有翅蚁冲出巢口准备婚飞
+  source: cc
+  credit: NY State IPM Program at Cornell University · CC BY 2.0 · via Wikimedia Commons
 publish_date: 2025-09-01
 topic_tags:
   - 婚飞

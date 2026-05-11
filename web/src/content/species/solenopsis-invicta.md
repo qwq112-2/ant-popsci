@@ -16,10 +16,10 @@ morphology:
   - 蜇刺剧痛，被蜇后皮肤出现脓疱
   - 大颚强壮，攻击性强
 images:
-  - src: /images/species/solenopsis-invicta/warning.jpg
-    alt: 红火蚁警示图——多型工蚁聚集于巢穴入口，腹部黑色显著
-    source: cc
-    credit: USDA / Wikimedia Commons CC BY 2.0（v1 占位，实际图片待补）
+  - src: /images/species/solenopsis-invicta/hero.webp
+    alt: 红火蚁工蚁特写——头胸部红棕色、腹部黑色对比鲜明
+    source: pd
+    credit: Insects Unlocked · CC0 · via Wikimedia Commons
 is_invasive: true
 distribution:
   provinces:

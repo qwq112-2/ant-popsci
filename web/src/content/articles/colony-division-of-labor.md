@@ -2,10 +2,10 @@
 title: 巢内分工的形成机制 — 没人指挥，谁决定谁干什么？
 description: 一个 10 万只工蚁的群体，没有 CEO，没有部门经理，每只工蚁却都"知道"自己今天该做什么。这种自组织奇迹是怎么发生的？
 cover:
-  src: /images/articles/division-labor/cover.jpg
-  alt: 多刺蚁巢内不同任务的工蚁同时工作（清洁/育幼/觅食）
-  source: original
-  credit: 宁子昂 / 2025-08 室内拍摄（v1 占位）
+  src: /images/articles/colony-division-of-labor/hero.webp
+  alt: 蚂蚁群体——不同任务的工蚁同时工作
+  source: cc
+  credit: Killarnee · CC BY-SA 4.0 · via Wikimedia Commons
 publish_date: 2025-11-15
 topic_tags:
   - 巢内分工

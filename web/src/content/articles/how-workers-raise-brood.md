@@ -2,10 +2,10 @@
 title: 工蚁如何育幼？— 没有"育婴室"，怎么照顾几千个孩子
 description: 蚂蚁巢里，蚁后只负责产卵，剩下的所有事——清洁、喂食、温度调节、防病——都由工蚁姐姐们完成。她们如何分工？怎么知道哪只幼虫该吃了、该洗澡了？
 cover:
-  src: /images/articles/raise-brood/cover.jpg
-  alt: 工蚁正在搬运幼虫到湿度更适宜的巢室
-  source: original
-  credit: 宁子昂 / 2025-04 室内饲养拍摄（v1 占位）
+  src: /images/articles/how-workers-raise-brood/hero.webp
+  alt: 工蚁照看幼虫与茧——巢内育幼场景
+  source: cc
+  credit: niiicedave · CC BY-SA 2.0 · via Wikimedia Commons
 publish_date: 2025-11-01
 topic_tags:
   - 育幼

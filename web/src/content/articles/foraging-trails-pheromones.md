@@ -2,10 +2,10 @@
 title: 觅食轨迹与信息素 — 蚂蚁如何"画"出路线？
 description: 蚂蚁不是用眼睛找路。她们用一种叫信息素的化学语言，画出从家到食物的"高速公路"——而且这条路会随着工蚁数量、食物质量、天气情况自动调整。
 cover:
-  src: /images/articles/foraging-trails/cover.jpg
+  src: /images/articles/foraging-trails-pheromones/hero.webp
   alt: 工蚁列队搬运食物，沿信息素轨迹行进
-  source: original
-  credit: 宁子昂 / 2025-06 福建漳州（v1 占位）
+  source: cc
+  credit: Vinii4238 · CC BY 4.0 · via Wikimedia Commons
 publish_date: 2025-08-15
 topic_tags:
   - 觅食

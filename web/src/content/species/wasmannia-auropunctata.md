@@ -16,10 +16,10 @@ morphology:
   - 蜇刺虽小但剧痛，被蜇者可见局部红肿与持续灼烧感
   - 群落巨大且具多蚁后特性，难以根除
 images:
-  - src: /images/species/wasmannia-auropunctata/warning.jpg
-    alt: 小火蚁警示图——黄褐色超小型工蚁
+  - src: /images/species/wasmannia-auropunctata/hero.webp
+    alt: 小火蚁工蚁特写——体长仅 1.5 mm，橙黄色具光泽
     source: cc
-    credit: AntWeb / CC BY 4.0（v1 占位，实际图片待补）
+    credit: April Nobile · CC BY 4.0 · via Wikimedia Commons
 is_invasive: true
 distribution:
   provinces:
