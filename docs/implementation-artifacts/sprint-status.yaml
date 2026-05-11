@@ -1,5 +1,5 @@
 # generated: 2026-05-11
-# last_updated: 2026-05-11 (Story 3.4 + 3.5 + 3.6 → review · Epic 3 全 6 stories review 🎉)
+# last_updated: 2026-05-11 (Epic 4 全 5 stories review 🎉)
 # project: ant-popsci
 # project_key: NOKEY
 # tracking_system: file-system
@@ -38,7 +38,7 @@
 #   Epic 1 → Epic 2 → Epic 3 / 4 / 5 / 6（可并行）→ Epic 7
 
 generated: 2026-05-11
-last_updated: 2026-05-11 # Story 3.4 + 3.5 + 3.6 → review · Epic 3 全 6 stories review 🎉
+last_updated: 2026-05-11 # Epic 4 全 5 stories review 🎉
 project: ant-popsci
 project_key: NOKEY
 tracking_system: file-system
@@ -92,12 +92,12 @@ development_status:
   # Epic 4: 饲养工具集（Keeper Tools）
   # 5 stories · FRs: FR8/9/10/11/12/37 · UX-DRs: UX-DR8/9
   # ─────────────────────────────────────────────────────────────────
-  epic-4: backlog
-  4-1-婚飞日历静态数据-schema-校验: backlog
-  4-2-matingflightcalendar-婚飞日历组件: backlog
-  4-3-equipmentchecklist-多步表单: backlog
-  4-4-装备清单截图友好输出页: backlog
-  4-5-物种页-工具页双向跳转闭环: backlog
+  epic-4: in-progress
+  4-1-婚飞日历静态数据-schema-校验: review
+  4-2-matingflightcalendar-婚飞日历组件: review
+  4-3-equipmentchecklist-多步表单: review
+  4-4-装备清单截图友好输出页: review
+  4-5-物种页-工具页双向跳转闭环: review
   epic-4-retrospective: optional
 
   # ─────────────────────────────────────────────────────────────────

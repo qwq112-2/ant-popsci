@@ -1,0 +1,155 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/base-layout.astro';
+
+// Story 4.4: 装备清单截图友好输出页 (FR10 完成 + FR11)
+// **无 sticky 元素**: bodyClass="!static-header" 让 Header 改 static 定位（CSS overrides）
+// 完整 URL 可分享重建（无后端持久化）
+
+const params = Astro.url.searchParams;
+const speciesSlug = params.get('species') || undefined;
+const speciesType = params.get('species_type') || 'other';
+const nest = params.get('nest') || 'tube';
+const forage = params.get('forage') || 'separated';
+const climate = params.get('climate') || 'passive';
+const tools = params.get('tools') || 'essential';
+
+const allSpecies = await getCollection('species');
+const targetSpecies = speciesSlug ? allSpecies.find((s) => s.id === speciesSlug) : undefined;
+
+const speciesTypeLabels: Record<string, string> = {
+  camponotus: '弓背蚁属',
+  polyrhachis: '多刺蚁属',
+  myrmicinae: '小型蚁亚科',
+  messor: '收获蚁属',
+  other: '通用入门',
+};
+const nestLabels: Record<string, string> = {
+  tube: '试管',
+  gypsum: '石膏巢',
+  acrylic: '亚克力巢',
+  wood: '木质巢',
+};
+const speciesTypeName = speciesTypeLabels[speciesType] || '通用入门';
+
+// 简化版组合规则：按 nest + climate + tools 生成清单（v1 hardcode）
+type ChecklistItem = { name: string; qty: string; note: string; price: string };
+const checklist: Record<string, ChecklistItem[]> = {
+  巢箱: [
+    nest === 'tube'
+      ? { name: '玻璃试管 (16×150mm)', qty: '5 支', note: '起步阶段，蚁后产卵首选', price: '¥10-20' }
+      : nest === 'gypsum'
+        ? { name: '石膏巢 (S 号)', qty: '1 个', note: '保湿好，适合中型群', price: '¥40-80' }
+        : nest === 'acrylic'
+          ? { name: '亚克力巢 (M 号 + 加湿区)', qty: '1 个', note: '观察方便，需手动控湿', price: '¥80-200' }
+          : { name: '木质巢 (定制)', qty: '1 个', note: '仅适用蛀木种', price: '¥150-300' },
+  ],
+  觅食区: forage === 'separated'
+    ? [{ name: '亚克力觅食盒 (15×10cm)', qty: '1 个', note: '+ 防逃滑石粉', price: '¥30-60' }]
+    : forage === 'connected'
+      ? [{ name: '连体活动区 (M 号)', qty: '1 个', note: '与巢箱一体设计', price: '¥60-120' }]
+      : [],
+  温湿控: climate === 'humidifier'
+    ? [{ name: '迷你超声波加湿器', qty: '1 个', note: 'USB 供电，配合湿度计', price: '¥40-80' }]
+    : climate === 'heater'
+      ? [{ name: '爬虫加热垫 (5W)', qty: '1 个', note: '冬季保温必备', price: '¥30-50' }]
+      : [{ name: '湿度计', qty: '1 个', note: '被动方案监测必备', price: '¥10-20' }],
+  工具: [
+    { name: '不锈钢镊子 (尖头)', qty: '1 把', note: '夹取食物 / 移动蚁后', price: '¥10-20' },
+    { name: '迷你喷壶', qty: '1 个', note: '保湿喷雾', price: '¥5-15' },
+    { name: '滴管 / 喂食器', qty: '2 个', note: '蜜露 / 蜂蜜水', price: '¥5-10' },
+    ...(tools === 'advanced' ? [
+      { name: '10× 放大镜', qty: '1 个', note: '观察工蚁分化', price: '¥30-60' },
+      { name: '数显温湿度计', qty: '1 个', note: '替代传统湿度计', price: '¥30-50' },
+      { name: '隔离盒 (PP 透明)', qty: '1 个', note: '应急 / 群分割', price: '¥10-20' },
+    ] : []),
+  ],
+  食物: [
+    { name: '冷冻面包虫', qty: '50g/月', note: '蛋白源主力', price: '¥15-30' },
+    { name: '蜂蜜 / 蜜露', qty: '小瓶', note: '碳水化合物', price: '¥10-30' },
+    { name: '宠物级海绵', qty: '小块', note: '盛水 / 防溺亡', price: '¥5-10' },
+  ],
+};
+
+const today = new Date().toISOString().split('T')[0];
+
+// 重新生成 query
+const remakeParams = new URLSearchParams();
+if (speciesSlug) remakeParams.set('species', speciesSlug);
+remakeParams.set('species_type', speciesType);
+remakeParams.set('nest', nest);
+remakeParams.set('forage', forage);
+remakeParams.set('climate', climate);
+remakeParams.set('tools', tools);
+---
+
+<BaseLayout
+  title={`${speciesTypeName} 入门装备清单 · 蚂蚁科普`}
+  description={`${speciesTypeName} 入门饲养装备清单 — 巢箱 ${nestLabels[nest]} / ${climate} 温湿控 / ${tools} 工具`}
+  bodyClass="static-header-page"
+>
+  <!-- 顶部清单标题 -->
+  <header class="mb-8 pb-6 border-b border-border">
+    <h1 class="text-h1 font-bold mb-2">
+      为「{speciesTypeName}」入门饲养推荐装备
+    </h1>
+    <p class="text-muted-foreground">
+      生成日期：{today} ·
+      巢箱 {nestLabels[nest]} ·
+      {climate === 'humidifier' ? '主动加湿' : climate === 'heater' ? '加热垫' : '被动温湿控'} ·
+      {tools === 'advanced' ? '进阶工具' : '必备工具'}
+    </p>
+  </header>
+
+  <!-- 保存图片提示卡（v1 桌面优先） -->
+  <div class="mb-8 p-4 bg-muted rounded-xl">
+    <p class="text-small font-medium mb-2">💾 保存为图片</p>
+    <p class="text-small text-muted-foreground">
+      <strong>桌面端：</strong> Mac 用 <code class="font-mono">Cmd+Shift+4</code>，Win 用 <code class="font-mono">Win+Shift+S</code>，或浏览器右键"截图整页"
+    </p>
+    <p class="text-xs text-muted-foreground mt-1">v1 暂未实现移动端长截图，桌面端使用最佳。</p>
+  </div>
+
+  <!-- 主清单 -->
+  {Object.entries(checklist).map(([category, items]) => (
+    items.length > 0 && (
+      <section class="mb-8">
+        <h2 class="text-h2 font-semibold mb-4">{category}</h2>
+        <div class="space-y-3">
+          {items.map((item) => (
+            <div class="grid grid-cols-[1fr_auto_auto] gap-4 p-3 bg-card border border-border rounded-lg items-start">
+              <div>
+                <div class="font-medium">{item.name}</div>
+                <div class="text-xs text-muted-foreground mt-1">{item.note}</div>
+              </div>
+              <div class="text-small font-mono text-muted-foreground">{item.qty}</div>
+              <div class="text-small font-mono text-vermillion-700">{item.price}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  ))}
+
+  <!-- Story 4.5: 物种页跳转闭环 -->
+  <footer class="mt-12 pt-8 border-t border-border space-y-4">
+    {targetSpecies && (
+      <p class="text-small">
+        基于物种 <a href={`/species/${targetSpecies.id}`} class="text-vermillion-700 underline hover:text-vermillion-900">{targetSpecies.data.zh_name}</a> 推荐
+      </p>
+    )}
+    <a
+      href={`/tools/equipment?${remakeParams.toString()}`}
+      class="inline-block px-4 py-2 border border-border rounded-lg hover:border-vermillion-500 transition-colors"
+    >
+      ← 重新生成
+    </a>
+  </footer>
+
+  <!-- Story 4.4: FR11 无 sticky 覆盖 -->
+  <style is:global>
+    body.static-header-page header[role="banner"] {
+      position: static !important;
+    }
+  </style>
+</BaseLayout>

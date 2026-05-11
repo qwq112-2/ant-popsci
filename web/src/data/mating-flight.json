@@ -1,0 +1,36 @@
+[
+  {
+    "species_slug": "camponotus-nicobarensis",
+    "province": "广东",
+    "months": [4, 5, 6],
+    "source": "《中国蚂蚁名录》v3.0 / 站主田野观察 2025-06",
+    "notes": "雨季前傍晚多见婚飞，需关注气压变化"
+  },
+  {
+    "species_slug": "camponotus-nicobarensis",
+    "province": "福建",
+    "months": [4, 5],
+    "source": "AntWiki - Camponotus nicobarensis",
+    "source_url": "https://www.antwiki.org/wiki/Camponotus_nicobarensis"
+  },
+  {
+    "species_slug": "polyrhachis-dives",
+    "province": "浙江",
+    "months": [5, 6, 7],
+    "source": "《中国蚂蚁名录》v3.0",
+    "notes": "梅雨季后较多"
+  },
+  {
+    "species_slug": "polyrhachis-dives",
+    "province": "福建",
+    "months": [5, 6, 7],
+    "source": "站主田野观察 2025-07 武夷山"
+  },
+  {
+    "species_slug": "polyrhachis-dives",
+    "province": "广东",
+    "months": [5, 6],
+    "source": "AntWiki - Polyrhachis dives",
+    "source_url": "https://www.antwiki.org/wiki/Polyrhachis_dives"
+  }
+]

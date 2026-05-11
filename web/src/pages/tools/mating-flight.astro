@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/base-layout.astro';
+import { MatingFlightCalendar } from '@/components/mating-flight-calendar';
+import { matingFlight } from '@/data/mating-flight';
+
+const allSpecies = await getCollection('species');
+const speciesMeta = allSpecies.map((s) => ({
+  id: s.id,
+  zh_name: s.data.zh_name,
+  latin_name: s.data.latin_name,
+  difficulty: s.data.keeping_params?.difficulty,
+}));
+
+// Story 4.5: 物种页跳来时 ?species= 高亮该物种 + 默认省份取该物种 distribution.provinces[0]
+const highlightSpecies = Astro.url.searchParams.get('species') || undefined;
+let initialProvince: string | undefined;
+if (highlightSpecies) {
+  const species = allSpecies.find((s) => s.id === highlightSpecies);
+  initialProvince = species?.data.distribution?.provinces[0];
+}
+---
+
+<BaseLayout
+  title="婚飞日历 · 蚂蚁科普"
+  description="按省份 × 月份查看蚂蚁婚飞期，规划抓种时机"
+>
+  <h1 class="text-h1 font-bold mb-2">婚飞日历</h1>
+  <p class="text-muted-foreground mb-8">
+    按省份 × 月份查看可抓种 — 共 <strong>{matingFlight.length}</strong> 条数据，覆盖 {new Set(matingFlight.map(d => d.province)).size} 省
+  </p>
+
+  <MatingFlightCalendar
+    client:load
+    data={matingFlight}
+    speciesMeta={speciesMeta}
+    initialProvince={initialProvince}
+    highlightSpecies={highlightSpecies}
+  />
+</BaseLayout>
