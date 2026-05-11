@@ -1,6 +1,7 @@
 packages:
   - "web"
 allowBuilds:
+  '@sentry/cli': true
   esbuild: true
   msw: false
   sharp: true

@@ -42,7 +42,43 @@ ant-popsci/
 
 ## Deployments
 
-_v1.1 占位；Story 1.8（web → Vercel）与 Story 6.6（ai → Railway）完成后填充实际 URL。_
+| 服务 | 平台 | URL | 备注 |
+|---|---|---|---|
+| 前端 (web) | Vercel | https://_TBD_.vercel.app | 站主部署后回填；framework: astro / outputDirectory: web/dist |
+| AI mock 服务 (ai) | Railway | https://_TBD_.up.railway.app | Story 6.6 实施时填 |
+| 错误监控 | Sentry | https://_TBD_.sentry.io/projects/ant-popsci/ | 站主创建项目后回填 |
+
+### 站主部署步骤
+
+#### 1. Vercel 前端部署
+
+1. 登录 https://vercel.com → New Project
+2. Import GitHub 仓库 `qwq112-2/ant-popsci`
+3. Framework Preset：Astro（自动识别，因 `vercel.json` 已配）
+4. Environment Variables：添加 `PUBLIC_SENTRY_DSN`（先留空，Sentry 项目创建后回填）
+5. Deploy
+6. 部署成功后回此 README 把 web URL 填到表格
+
+#### 2. Sentry 错误监控
+
+1. 注册 https://sentry.io → 创建新项目 → Platform: Astro
+2. 复制 DSN（形如 `https://abc123@o12345.ingest.sentry.io/67890`）
+3. Vercel UI → Settings → Environment Variables → 编辑 `PUBLIC_SENTRY_DSN` 填 DSN
+4. 触发 Vercel redeploy（push 一个空 commit 或 UI 上 Redeploy 按钮）
+5. 回此 README 把 Sentry 项目 URL 填到表格
+
+#### 3. AI 服务部署（Story 6.6 实施时）
+
+待 Story 6.6 完成 ai/ 后端实施后，按 Story 6.6 §Tasks 部署到 Railway。
+
+### 部署后必改的 2 处占位
+
+部署得到真 Vercel URL 后，需要同步改：
+
+1. `web/astro.config.mjs` 的 `site: 'https://example.com'` → 改为真 Vercel URL
+2. `web/public/robots.txt` 的 `Sitemap: https://example.com/sitemap-index.xml` → 改为真 URL
+
+这两处不会自动同步，必须人工改后 redeploy。
 
 ## API 文档
 

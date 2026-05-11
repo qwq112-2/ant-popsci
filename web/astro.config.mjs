@@ -4,6 +4,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
+import sentry from '@sentry/astro';
 
 // https://astro.build/config
 export default defineConfig({
@@ -14,5 +15,14 @@ export default defineConfig({
     plugins: [tailwindcss()]
   },
 
-  integrations: [react(), sitemap()]
+  integrations: [
+    react(),
+    sitemap(),
+    // Story 1.8: Sentry 错误监控（DSN 由 Vercel 环境变量注入；空 DSN 时 init 静默 no-op）
+    sentry({
+      dsn: import.meta.env.PUBLIC_SENTRY_DSN,
+      environment: import.meta.env.MODE,
+      tracesSampleRate: 0.0,  // v1 不采集 perf trace 节省 Sentry 配额
+    }),
+  ]
 });

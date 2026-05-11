@@ -1,0 +1,6 @@
+{
+  "framework": "astro",
+  "buildCommand": "pnpm install --frozen-lockfile && pnpm --filter web build",
+  "outputDirectory": "web/dist",
+  "installCommand": "pnpm install --frozen-lockfile"
+}
