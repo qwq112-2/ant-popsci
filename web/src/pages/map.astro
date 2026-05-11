@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/base-layout.astro';
+import { ProvinceMap } from '@/components/province-map';
+
+const allSpecies = await getCollection('species');
+
+// 仅含分布数据的物种（distribution.provinces 必须存在）
+const speciesWithDistribution = allSpecies
+  .filter((s) => s.data.distribution !== undefined)
+  .map((s) => ({
+    id: s.id,
+    zh_name: s.data.zh_name,
+    latin_name: s.data.latin_name,
+    is_invasive: s.data.is_invasive,
+    provinces: s.data.distribution!.provinces,
+  }));
+---
+
+<BaseLayout
+  title="中国蚂蚁分布地图 · 蚂蚁科普"
+  description="按中国省级行政区查看常见蚂蚁分布"
+>
+  <h1 class="text-h1 font-bold mb-2">中国蚂蚁分布地图</h1>
+  <p class="text-muted-foreground mb-6">
+    按 34 省级行政区查看常见蚂蚁。共 {speciesWithDistribution.length} 个物种含分布数据。
+  </p>
+
+  <ProvinceMap client:load species={speciesWithDistribution} />
+</BaseLayout>

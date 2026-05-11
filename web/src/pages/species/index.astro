@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/base-layout.astro';
+import SpeciesCard from '@/components/species-card.astro';
+import { SpeciesGalleryFilters } from '@/components/species-gallery-filters';
+
+// Story 3.6: 物种图鉴主页 /species — 4 维度筛选 + SpeciesCard 网格
+const allSpecies = await getCollection('species');
+
+// 给 React island 的精简数据（仅筛选所需字段）
+const filterIndex = allSpecies.map((s) => ({
+  id: s.id,
+  zh_name: s.data.zh_name,
+  subfamily: s.data.taxonomy.subfamily,
+  difficulty: s.data.keeping_params?.difficulty,
+  is_invasive: s.data.is_invasive,
+  mating_flight_months: s.data.keeping_params?.mating_flight_months ?? [],
+}));
+
+// 按中文名字母序排序（v1 用 zh_name pinyin 不可行，用 latin_name 字母序代替）
+const sortedSpecies = [...allSpecies].sort((a, b) =>
+  a.data.latin_name.localeCompare(b.data.latin_name)
+);
+---
+
+<BaseLayout
+  title="物种图鉴 · 蚂蚁科普"
+  description="浏览站内全部蚂蚁物种，按亚科 / 难度 / 入侵种 / 婚飞月份多维筛选"
+>
+  <h1 class="text-h1 font-bold mb-2">物种图鉴</h1>
+  <p class="text-muted-foreground mb-8">
+    显示站内全部 <strong>{allSpecies.length}</strong> 个物种 — 用左侧筛选面板按亚科 / 难度 / 入侵种 / 婚飞月份组合查询
+  </p>
+
+  <div class="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-8">
+    <!-- 左：4 维度筛选 React island -->
+    <SpeciesGalleryFilters client:load species={filterIndex} />
+
+    <!-- 右：SpeciesCard 网格（SSR 全部 + 客户端 filter visibility） -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+      {sortedSpecies.map((species) => (
+        <div data-species-id={species.id}>
+          <SpeciesCard species={species} />
+        </div>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

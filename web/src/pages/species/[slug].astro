@@ -219,10 +219,46 @@ await render(entry);
         </div>
       </details>
 
-      <!-- §相关物种 占位（Story 5.5） -->
+      <!-- §相关物种 — Story 3.5 实施"相关工具"+ 占位"相关长文"（Story 5.5 收口） -->
       <section id="related-species" class="scroll-mt-16 mb-24">
-        <h2 class="text-h2 font-semibold mb-4">相关物种</h2>
-        <p class="text-muted-foreground">Story 5.5 物种 ↔ 长文双向跳转 + 相关物种链接将在此 section 渲染。</p>
+        {!is_invasive && keeping_params && (
+          <>
+            <h2 class="text-h2 font-semibold mb-6">相关工具</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
+              <a
+                href={`/tools/mating-flight?species=${entry.id}`}
+                class="group block p-6 bg-card border border-border rounded-xl hover:border-vermillion-500 hover:shadow-card-hover transition-all"
+                aria-label={`查看 ${zh_name} 婚飞月份`}
+              >
+                <h3 class="text-h3 font-semibold mb-2 group-hover:text-vermillion-700 transition-colors">
+                  查看 {zh_name} 婚飞月份
+                </h3>
+                <p class="text-small text-muted-foreground">
+                  按省份 × 月份筛选婚飞期，规划抓种时机
+                </p>
+              </a>
+              <a
+                href={`/tools/equipment?species=${entry.id}`}
+                class="group block p-6 bg-card border border-border rounded-xl hover:border-vermillion-500 hover:shadow-card-hover transition-all"
+                aria-label={`为 ${zh_name} 生成入门装备清单`}
+              >
+                <h3 class="text-h3 font-semibold mb-2 group-hover:text-vermillion-700 transition-colors">
+                  为 {zh_name} 生成入门装备清单
+                </h3>
+                <p class="text-small text-muted-foreground">
+                  按物种类型生成定制化装备清单（巢箱 / 觅食区 / 食物）
+                </p>
+              </a>
+            </div>
+            <p class="text-xs text-muted-foreground">
+              注：上述工具页将在 Epic 4 落地（Story 4.2 婚飞日历 / Story 4.3 装备清单生成器）
+            </p>
+          </>
+        )}
+        <div class={!is_invasive && keeping_params ? 'mt-12 pt-8 border-t border-border' : ''}>
+          <h2 class="text-h2 font-semibold mb-4">相关物种</h2>
+          <p class="text-muted-foreground">Story 5.5 物种 ↔ 长文双向跳转 + 相关物种链接将在此 section 渲染。</p>
+        </div>
       </section>
     </main>
   </div>

@@ -21,6 +21,18 @@ images:
     source: cc
     credit: USDA / Wikimedia Commons CC BY 2.0（v1 占位，实际图片待补）
 is_invasive: true
+distribution:
+  provinces:
+    - 广东
+    - 广西
+    - 福建
+    - 海南
+    - 云南
+    - 湖南
+    - 江西
+    - 浙江
+    - 四川
+    - 重庆
 dual_layer:
   child: |
     ⚠ 红火蚁是非常危险的入侵蚂蚁！它们的蜇刺会非常痛，可能让人过敏。看到红色加黑色腹部、聚集在土堆里的蚂蚁要立刻离开，告诉爸爸妈妈或老师，可以拨打 12345 报告。**绝对不可以养它们**——这是法律禁止的。

@@ -38,6 +38,14 @@ is_invasive: false
 size_comparison:
   queen_mm: 14
   worker_mm: 8
+distribution:
+  provinces:
+    - 福建
+    - 浙江
+    - 江西
+    - 广东
+    - 广西
+    - 海南
 keeping_params:
   mating_flight_months: [5, 6, 7]
   temperature: "23-27°C"

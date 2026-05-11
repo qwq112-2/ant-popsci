@@ -70,6 +70,9 @@ const speciesSchema = z
       queen_mm: z.number().min(0.1),
       worker_mm: z.number().min(0.1),
     }).optional(),
+    distribution: z.object({                          // Story 3.4: 中国省级分布
+      provinces: z.array(z.string().min(1)).min(1),  // 至少 1 个省份
+    }).optional(),
     dual_layer: dualLayerSchema,
     external_resources: z.array(externalResourceSchema),  // 可空数组
     citations: z.array(citationSchema),                    // 可空数组（v1 不强制 ≥ 1）
