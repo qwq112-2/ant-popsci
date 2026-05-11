@@ -1,5 +1,5 @@
 # generated: 2026-05-11
-# last_updated: 2026-05-11 (Story 2.7 + 2.8 → review · Epic 2 全 8 stories review)
+# last_updated: 2026-05-11 (Story 3.1 + 3.2 → review · Epic 3 启动 + 首页焕新)
 # project: ant-popsci
 # project_key: NOKEY
 # tracking_system: file-system
@@ -38,7 +38,7 @@
 #   Epic 1 → Epic 2 → Epic 3 / 4 / 5 / 6（可并行）→ Epic 7
 
 generated: 2026-05-11
-last_updated: 2026-05-11 # Story 2.7 + 2.8 → review · Epic 2 全 8 stories review
+last_updated: 2026-05-11 # Story 3.1 + 3.2 → review · Epic 3 启动 + 首页焕新
 project: ant-popsci
 project_key: NOKEY
 tracking_system: file-system
@@ -79,9 +79,9 @@ development_status:
   # Epic 3: 导航发现与首页（Discovery & Home）
   # 6 stories · FRs: FR1/17/18/19/20 · UX-DRs: UX-DR6/13
   # ─────────────────────────────────────────────────────────────────
-  epic-3: backlog
-  3-1-speciescard-组件: backlog
-  3-2-首页-60-40-不对称双轨入口: backlog
+  epic-3: in-progress
+  3-1-speciescard-组件: review
+  3-2-首页-60-40-不对称双轨入口: review
   3-3-站内搜索-中文-学名双关键词命中: backlog
   3-4-chinaprovincemap-中国省级分布地图: backlog
   3-5-站内交叉链接策略-物种页相关链接区: backlog

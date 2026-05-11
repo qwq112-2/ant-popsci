@@ -1,21 +1,86 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/base-layout.astro';
+import SpeciesCard from '@/components/species-card.astro';
+
+// Story 3.2: 首页 60/40 不对称双轨入口（FR17 已锁）
+// + 双轨下方"精选物种"网格（v1 取所有 species fixture，未来 Story 3.6 加 featured 字段过滤）
+
+const allSpecies = await getCollection('species');
+const featuredSpecies = allSpecies.slice(0, 6);  // v1 简化：取前 6 个；未来按 featured: true 过滤
 ---
 
 <BaseLayout
   title="蚂蚁科普网站"
   description="中文蚂蚁科学普及与饲养参考。物种识别、婚飞日历、装备清单、AI 演示等工具一站式提供。"
 >
-  <section class="py-16">
+  <!-- Hero 区 -->
+  <section class="py-12 lg:py-16">
     <h1 class="text-display font-bold mb-4">蚂蚁科普网站</h1>
-    <p class="text-h3 text-muted-foreground mb-8">
+    <p class="text-h3 text-muted-foreground">
       中文蚁迷的"识—养—查—逛"全链路工具站
     </p>
-    <p class="text-body mb-8">
-      v1 开发中。首页 60/40 不对称双轨入口将在 Story 3.2 落地；物种页 / 工具页 / 长文页等真实内容由 Epic 2-6 落地。
-    </p>
+  </section>
+
+  <!-- Story 3.2: 60/40 不对称双轨入口（FR17） -->
+  <section class="grid grid-cols-1 lg:grid-cols-[60%_40%] gap-6 mb-16" aria-label="双轨入口">
+    <!-- 饲养轨卡片 (60%) -->
+    <a
+      href="/species"
+      class="group block bg-card border border-border rounded-2xl p-8 lg:p-12 hover:scale-[1.01] hover:shadow-card-hover transition-all duration-300 ease-out"
+      aria-label="进入饲养轨：婚飞日历 / 装备清单 / 物种百科"
+    >
+      <h2 class="text-display font-bold mb-3 group-hover:text-vermillion-600 transition-colors">
+        我想养蚂蚁
+      </h2>
+      <p class="text-h3 text-muted-foreground mb-8">
+        婚飞日历 · 装备清单 · 物种百科
+      </p>
+      <span class="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-vermillion-800 transition-colors">
+        开始饲养
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </svg>
+      </span>
+    </a>
+
+    <!-- 科普轨卡片 (40%) -->
+    <a
+      href="/articles"
+      class="group block bg-card border-2 border-mantis-700 rounded-2xl p-8 hover:border-mantis-900 transition-all duration-300 ease-out"
+      aria-label="进入科普轨：行为科普 / Quiz 互动 / 物种知识"
+    >
+      <h2 class="text-h1 font-bold mb-3 group-hover:text-mantis-700 transition-colors">
+        我想了解蚂蚁
+      </h2>
+      <p class="text-body text-muted-foreground mb-8">
+        行为科普 · Quiz 互动 · 物种知识
+      </p>
+      <span class="inline-flex items-center gap-2 px-6 py-3 border-2 border-mantis-700 text-mantis-700 dark:text-mantis-400 dark:border-mantis-400 rounded-lg font-medium hover:bg-mantis-700 hover:text-white transition-colors">
+        开始探索
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </svg>
+      </span>
+    </a>
+  </section>
+
+  <!-- 精选物种网格（Story 3.1 SpeciesCard 落地展示） -->
+  <section class="mb-16">
+    <h2 class="text-h2 font-semibold mb-6">精选物种</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {featuredSpecies.map((species) => (
+        <SpeciesCard species={species} />
+      ))}
+    </div>
+  </section>
+
+  <!-- 项目状态说明（v1 开发中） -->
+  <section class="mb-16 p-6 bg-muted rounded-xl">
     <p class="text-small text-muted-foreground">
-      设计系统 token 已在 <code class="font-mono">global.css</code> 全部生效，将在真实页面（物种 Hero / 工具卡片 / 长文排版）展示。
+      v1 开发中。Epic 2 物种页已落地（点击上方物种卡查看），Epic 3-7 (站内搜索 / 工具 / 长文 / AI 演示 / 部署) 持续推进中。
     </p>
   </section>
 </BaseLayout>
