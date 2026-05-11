@@ -1,0 +1,113 @@
+[
+  {
+    "id": "q-foraging-1",
+    "question": "蚂蚁是如何在地面上「画」出从家到食物的路线的？",
+    "options": ["靠视觉记忆地标", "释放信息素 (pheromone)", "靠太阳方位", "靠声音回声"],
+    "correct_index": 1,
+    "explanation": "蚂蚁通过腹部腺体分泌挥发性化学分子（信息素）涂在地面上，形成一条同伴可循的「化学高速公路」。",
+    "topic_tag": "觅食",
+    "difficulty": 1,
+    "related_to": { "article_slug": "foraging-trails-pheromones" }
+  },
+  {
+    "id": "q-foraging-2",
+    "question": "如果有两条路通向同一块食物——一长一短——蚂蚁怎么自动找到短路？",
+    "options": ["女王指挥", "短路工蚁往返快，单位时间留下信息素更多", "测量两路距离", "随机选择"],
+    "correct_index": 1,
+    "explanation": "短路单位时间往返次数多，信息素浓度自然更高，新工蚁倾向跟随更浓轨迹。这是群体智能（swarm intelligence），无中央指挥。",
+    "topic_tag": "觅食",
+    "difficulty": 2,
+    "related_to": { "article_slug": "foraging-trails-pheromones" }
+  },
+  {
+    "id": "q-nuptial-1",
+    "question": "弓背蚁的婚飞通常发生在什么时间？",
+    "options": ["清晨日出时", "中午艳阳下", "傍晚雨后", "深夜"],
+    "correct_index": 2,
+    "explanation": "弓背蚁婚飞偏好雨后傍晚——湿度高、温度合适、暴风雨前气压下降时最易触发。",
+    "topic_tag": "婚飞",
+    "difficulty": 1
+  },
+  {
+    "id": "q-nuptial-2",
+    "question": "蚁后交配后第一件事是什么？",
+    "options": ["立即产卵", "啃掉自己的翅膀", "回娘家", "找雄蚁再交配"],
+    "correct_index": 1,
+    "explanation": "翅膀肌肉将作为蛋白质来源喂养第一批幼虫——这是必要的生存策略，不是悲剧。",
+    "topic_tag": "婚飞",
+    "difficulty": 2
+  },
+  {
+    "id": "q-territory-1",
+    "question": "同种蚂蚁不同巢之间打仗的胜负，主要取决于什么？",
+    "options": ["个体力量大小", "群体规模 × 战术组织", "蚁后年龄", "随机运气"],
+    "correct_index": 1,
+    "explanation": "蚂蚁种内战争是组织化的，胜负取决于群体规模与战术（侦察 → 试探 → 总攻三阶段），不是个体强壮。",
+    "topic_tag": "种内冲突",
+    "difficulty": 1
+  },
+  {
+    "id": "q-territory-2",
+    "question": "为什么亲缘关系近的蚂蚁群即使资源紧张也很少互相攻击？",
+    "options": ["认识对方", "化学信号识别共同基因", "懒得打", "蚁后协议"],
+    "correct_index": 1,
+    "explanation": "蚂蚁通过化学信号识别群间亲缘相似度，亲缘性高的群体不打——这是亲缘选择（kin selection）的体现。",
+    "topic_tag": "种内冲突",
+    "difficulty": 2
+  },
+  {
+    "id": "q-brood-1",
+    "question": "在蚂蚁巢里，谁负责照顾幼虫？",
+    "options": ["蚁后", "雄蚁", "工蚁（特别是年轻工蚁）", "兵蚁"],
+    "correct_index": 2,
+    "explanation": "蚁后只负责产卵，工蚁——尤其是年轻工蚁（< 1 个月）——承担育幼职责。这是 temporal polyethism（年龄分工）。",
+    "topic_tag": "育幼",
+    "difficulty": 1
+  },
+  {
+    "id": "q-brood-2",
+    "question": "工蚁为什么会把幼虫搬到不同的巢室？",
+    "options": ["随机搬迁", "调节温湿度（深处湿、浅处温）", "防止被发现", "幼虫吵闹"],
+    "correct_index": 1,
+    "explanation": "幼虫不同发育阶段需要不同温湿度，工蚁通过搬运优化每只幼虫的微环境。",
+    "topic_tag": "育幼",
+    "difficulty": 2
+  },
+  {
+    "id": "q-pheromone-1",
+    "question": "什么是「报警信息素」？",
+    "options": ["告诉同伴有食物", "标记巢路径", "遇危险时释放，召集防御", "邀请新蚁后"],
+    "correct_index": 2,
+    "explanation": "报警信息素（alarm pheromone）由工蚁腹端释放，让附近同伴立即聚集到威胁源——是群体防御的核心机制。",
+    "topic_tag": "信息素",
+    "difficulty": 1
+  },
+  {
+    "id": "q-pheromone-2",
+    "question": "蚂蚁的「群体智能」算法被应用到了什么领域？",
+    "options": ["天气预报", "物流路径优化（蚁群算法）", "音乐创作", "游戏 AI"],
+    "correct_index": 1,
+    "explanation": "蚁群算法（Ant Colony Optimization）从蚂蚁信息素自组织找最短路径中获得灵感，被广泛用于物流、网络路由优化。",
+    "topic_tag": "信息素",
+    "difficulty": 2
+  },
+  {
+    "id": "q-division-1",
+    "question": "蚂蚁巢内的分工是怎么形成的？",
+    "options": ["蚁后指挥", "年龄 + 形态 + 反应阈值的自组织", "民主投票", "随机分配"],
+    "correct_index": 1,
+    "explanation": "无中央指挥。年龄分工（年轻育幼/年老觅食）+ 形态分工（小工/中工/大工）+ 反应阈值差异，形成涌现的分工。",
+    "topic_tag": "巢内分工",
+    "difficulty": 2,
+    "related_to": { "article_slug": "colony-division-of-labor" }
+  },
+  {
+    "id": "q-division-2",
+    "question": "如果群体快速扩张但工蚁不够多，蚁后会优先孵化什么？",
+    "options": ["新蚁后", "雄蚁", "工蚁", "兵蚁"],
+    "correct_index": 2,
+    "explanation": "群体自我调节——优先生工蚁补足劳动力。新蚁后或兵蚁是群成熟后的「奢侈品」。",
+    "topic_tag": "巢内分工",
+    "difficulty": 3
+  }
+]

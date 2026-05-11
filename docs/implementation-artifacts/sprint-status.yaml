@@ -38,7 +38,7 @@
 #   Epic 1 → Epic 2 → Epic 3 / 4 / 5 / 6（可并行）→ Epic 7
 
 generated: 2026-05-11
-last_updated: 2026-05-11 # Epic 4 全 5 stories review 🎉
+last_updated: 2026-05-11 # Epic 5 全 5 stories review 🎉
 project: ant-popsci
 project_key: NOKEY
 tracking_system: file-system
@@ -104,12 +104,12 @@ development_status:
   # Epic 5: 科普轨内容与互动（Educator Track）
   # 5 stories · FRs: FR13/14/15/16/30/32/33/34/36 · UX-DRs: UX-DR10
   # ─────────────────────────────────────────────────────────────────
-  epic-5: backlog
-  5-1-长文-schema-与-astro-content-collections: backlog
-  5-2-长文动态路由-列表页-seo-json-ld-a11y-全套: backlog
-  5-3-quiz-题库数据-quiz-组件: backlog
-  5-4-徽章系统-答对-n-题颁发可截图徽章: backlog
-  5-5-物种-长文双向跳转闭环: backlog
+  epic-5: in-progress
+  5-1-长文-schema-与-astro-content-collections: review
+  5-2-长文动态路由-列表页-seo-json-ld-a11y-全套: review
+  5-3-quiz-题库数据-quiz-组件: review
+  5-4-徽章系统-答对-n-题颁发可截图徽章: review
+  5-5-物种-长文双向跳转闭环: review
   epic-5-retrospective: optional
 
   # ─────────────────────────────────────────────────────────────────

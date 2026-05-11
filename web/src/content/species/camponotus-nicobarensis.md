@@ -45,6 +45,7 @@ distribution:
     - 福建
     - 海南
     - 云南
+quiz_topic: 觅食
 keeping_params:
   mating_flight_months: [4, 5, 6]
   temperature: "24-28°C"

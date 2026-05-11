@@ -3,6 +3,8 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '@/layouts/base-layout.astro';
 import JsonLd from '@/components/seo/json-ld.astro';
 import SpeciesCard from '@/components/species-card.astro';
+import { Quiz } from '@/components/quiz';
+import { quizQuestions } from '@/data/quiz-questions';
 
 // Story 5.2: 长文动态路由 /articles/[slug] + SEO + JsonLd Article + a11y
 
@@ -46,6 +48,10 @@ const allArticles = await getCollection('articles');
 const relatedArticleEntries = related_articles
   ? allArticles.filter((a) => related_articles.includes(a.id))
   : [];
+
+// Story 5.3: 长文底部 Quiz - 用 topic_tags[0] 过滤题库
+const quizTopic = topic_tags[0];
+const articleQuizQuestions = quizQuestions.filter((q) => q.topic_tag === quizTopic);
 ---
 
 <BaseLayout
@@ -105,6 +111,14 @@ const relatedArticleEntries = related_articles
             </li>
           ))}
         </ul>
+      </section>
+    )}
+
+    <!-- Story 5.3: 长文底部 Quiz -->
+    {articleQuizQuestions.length > 0 && (
+      <section class="mt-12 pt-8 border-t border-border">
+        <h2 class="text-h2 font-semibold mb-6">来挑战这个主题的 Quiz</h2>
+        <Quiz client:load questions={articleQuizQuestions} topicTag={quizTopic} count={5} />
       </section>
     )}
 

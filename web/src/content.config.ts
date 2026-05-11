@@ -109,6 +109,7 @@ const speciesSchema = z
     distribution: z.object({                          // Story 3.4: 中国省级分布
       provinces: z.array(z.string().min(1)).min(1),  // 至少 1 个省份
     }).optional(),
+    quiz_topic: z.string().min(1).optional(),         // Story 5.3: 物种页底部 Quiz 触发的 topic_tag
     dual_layer: dualLayerSchema,
     external_resources: z.array(externalResourceSchema),  // 可空数组
     citations: z.array(citationSchema),                    // 可空数组（v1 不强制 ≥ 1）

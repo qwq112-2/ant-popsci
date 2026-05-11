@@ -8,6 +8,8 @@ import InvasiveBanner from '@/components/invasive-banner.astro';
 import InvasiveBadge from '@/components/invasive-badge.astro';
 import ExternalResourcesAggregator from '@/components/external-resources-aggregator.astro';
 import JsonLd from '@/components/seo/json-ld.astro';
+import { Quiz } from '@/components/quiz';
+import { quizQuestions } from '@/data/quiz-questions';
 
 export async function getStaticPaths() {
   const allSpecies = await getCollection('species');
@@ -34,7 +36,19 @@ const {
   dual_layer,
   external_resources,
   citations,
+  quiz_topic,
 } = entry.data;
+
+// Story 5.3: 物种页底部 Quiz - 按 quiz_topic 过滤题库
+const speciesQuizQuestions = quiz_topic
+  ? quizQuestions.filter((q) => q.topic_tag === quiz_topic)
+  : [];
+
+// Story 5.5: 物种页反向相关长文查询
+const allArticles = await getCollection('articles');
+const relatedArticlesForSpecies = allArticles.filter(
+  (a) => a.data.related_species?.includes(entry.id)
+);
 
 // Story 2.8: SEO og:image 绝对 URL + JsonLd BiologicalSpecies 结构化数据
 const ogImageAbs = new URL(images[0].src, Astro.site).href;
@@ -255,10 +269,30 @@ await render(entry);
             </p>
           </>
         )}
-        <div class={!is_invasive && keeping_params ? 'mt-12 pt-8 border-t border-border' : ''}>
-          <h2 class="text-h2 font-semibold mb-4">相关物种</h2>
-          <p class="text-muted-foreground">Story 5.5 物种 ↔ 长文双向跳转 + 相关物种链接将在此 section 渲染。</p>
-        </div>
+        <!-- Story 5.5: 相关长文反向查询 -->
+        {relatedArticlesForSpecies.length > 0 && (
+          <div class={!is_invasive && keeping_params ? 'mt-12 pt-8 border-t border-border' : ''}>
+            <h2 class="text-h2 font-semibold mb-6">相关长文</h2>
+            <ul class="space-y-3">
+              {relatedArticlesForSpecies.map((a) => (
+                <li>
+                  <a href={`/articles/${a.id}`} class="block p-4 bg-card border border-border rounded-lg hover:border-vermillion-500 hover:shadow-card-hover transition-all">
+                    <div class="font-medium mb-1">{a.data.title}</div>
+                    <div class="text-small text-muted-foreground line-clamp-2">{a.data.description}</div>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <!-- Story 5.3: 物种页底部 Quiz (quiz_topic 字段触发) -->
+        {speciesQuizQuestions.length > 0 && (
+          <div class="mt-12 pt-8 border-t border-border">
+            <h2 class="text-h2 font-semibold mb-6">来挑战这个主题的 Quiz</h2>
+            <Quiz client:load questions={speciesQuizQuestions} topicTag={quiz_topic!} count={5} />
+          </div>
+        )}
       </section>
     </main>
   </div>
