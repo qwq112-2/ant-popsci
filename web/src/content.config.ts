@@ -1,6 +1,42 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+// Story 5.1: 长文 articles collection schema
+// topic_tag 白名单（与未来 Story 5.3 Quiz 题库 topic_tag 联动）
+const ARTICLE_TOPIC_TAGS = [
+  '觅食',
+  '婚飞',
+  '种内冲突',
+  '育幼',
+  '信息素',
+  '巢内分工',
+  '其他',
+] as const;
+
+const articleSchema = z.object({
+  title: z.string().min(1),
+  description: z.string().min(1).max(200),
+  cover: z.object({
+    src: z.string().min(1),
+    alt: z.string().min(1),
+    source: z.enum(['original', 'licensed', 'cc', 'pd']),
+    credit: z.string().min(1),
+  }),
+  publish_date: z.coerce.date(),
+  topic_tags: z.array(z.enum(ARTICLE_TOPIC_TAGS as unknown as [string, ...string[]])).min(1),
+  reading_time_min: z.number().int().min(1),
+  related_species: z.array(z.string().min(1)).optional(),
+  related_articles: z.array(z.string().min(1)).optional(),
+  quiz_topic: z.enum(ARTICLE_TOPIC_TAGS as unknown as [string, ...string[]]).optional(),
+  featured: z.boolean().optional(),
+  citations: z.array(
+    z.object({
+      text: z.string().min(1),
+      url: z.string().url().optional(),
+    })
+  ),
+});
+
 // ─────────────────────────────────────────────────────────────
 // Astro v6 Content Layer API（v6 强制，不兼容旧 type: 'content'）
 // 文件位置：src/content.config.ts（v5- 是 src/content/config.ts，v6 改了路径）
@@ -94,9 +130,17 @@ const speciesSchema = z
 // export collections（Astro v6 Content Layer：用 glob loader）
 // ─────────────────────────────────────────────────────────────
 
+// Story 2.1: species 主 schema 引用 quiz_topic（5.3 实施时加可选字段）
+// 注意 species schema 也加 quiz_topic? 字段，让 5.3 物种页 Quiz 触发
+const speciesSchemaWithQuizTopic = speciesSchema; // v1 简化：quiz_topic 用 article 端 related_species 反查，不强制 species 加字段
+
 export const collections = {
   species: defineCollection({
     loader: glob({ pattern: '**/*.md', base: './src/content/species' }),
-    schema: speciesSchema,
+    schema: speciesSchemaWithQuizTopic,
+  }),
+  articles: defineCollection({
+    loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
+    schema: articleSchema,
   }),
 };
